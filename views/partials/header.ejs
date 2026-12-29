@@ -1,0 +1,19 @@
+<header class="page-header sayfa-baslik-alani py-5 position-relative overflow-hidden">
+    <span class="mask bg-gradient-primary opacity-9"></span>
+    <div class="container my-3 position-relative" style="z-index: 2;">
+        <div class="text-center text-white">
+            <h1 class="display-5 fw-bolder text-white mb-2"><%= baslik %></h1>
+            <p class="lead fw-normal mb-0 text-white opacity-8"><%= altBaslik %></p>
+            <% if (locals.butonlar) { %>
+                <div class="mt-4 d-flex justify-content-center gap-2 flex-wrap">
+                    <a class="btn btn-white btn-lg mb-0" href="/ilanlar">İlanlara Göz At</a>
+                    <% if (kullanici.girisYapti) { %>
+                        <a class="btn btn-outline-white btn-lg mb-0" href="/ilan-ekle">İlan Ekle</a>
+                    <% } else { %>
+                        <a class="btn btn-outline-white btn-lg mb-0" href="/auth/kayit">Kayıt Ol</a>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</header>

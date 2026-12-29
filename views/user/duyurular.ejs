@@ -1,0 +1,40 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "Duyurular",
+        altBaslik: "Güvenlik ofisinden haberler ve duyurular."
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <% if (duyurular.length === 0) { %>
+                <p class="bos-durum">Şu an yayında duyuru yok.</p>
+            <% } else { %>
+                <% duyurular.forEach((duyuru) => { %>
+                    <div class="card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img class="img-fluid rounded-start duyuru-liste-resim" src="<%= duyuruKapak(duyuru) %>" alt="<%= duyuru.baslik %>" />
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="small text-muted mb-1"><i class="bi-calendar me-1"></i><%= tarihFormatla(duyuru.tarih) %></div>
+                                    <h4 class="fw-bolder"><%= duyuru.baslik %></h4>
+                                    <p><%= duyuru.ozet %></p>
+                                    <a class="btn btn-outline-dark btn-sm" href="/duyuru/<%= duyuru.slug %>">Devamını oku</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+                <%- include('../partials/sayfalama') %>
+            <% } %>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

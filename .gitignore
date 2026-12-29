@@ -1,0 +1,30 @@
+# Paketler: "npm install" ile package.json'dan yeniden kurulur, Git'e eklenmez
+node_modules/
+
+# Gizli bilgiler (veritabanı şifresi, SESSION_SECRET). Örneği .env.ornek'te.
+.env
+
+# (4. aşama) Kullanıcıların yüklediği fotoğraflar Git'e eklenmez (kişisel ve büyük dosyalar).
+# Klasörün kendisi kalsın diye içindeki .gitkeep dosyası hariç tutuldu (! = "bunu ekle").
+public/uploads/ilanlar/*
+!public/uploads/ilanlar/.gitkeep
+# (5. aşama) Duyuru kapak resimleri ve galeri resimleri için aynı kural
+public/uploads/duyurular/*
+!public/uploads/duyurular/.gitkeep
+public/uploads/galeri/*
+!public/uploads/galeri/.gitkeep
+
+# (8. aşama) Hata kayıtları (npm ve nodemon çökünce oluşabilir)
+npm-debug.log*
+*.log
+
+# (8. aşama) İşletim sistemi dosyaları
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# (8. aşama) Editör ayarları ve geçici dosyalar
+.vscode/
+.idea/
+*.swp
+*~

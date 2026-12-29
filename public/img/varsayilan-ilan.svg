@@ -1,0 +1,10 @@
+<!-- Fotoğrafı olmayan ilanlarda gösterilen varsayılan görsel (helpers/veri-yardimci.js → kapakFotografi) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#e9ecef"/>
+  <!-- basit bir fotoğraf makinesi simgesi -->
+  <rect x="235" y="140" width="130" height="90" rx="12" fill="#adb5bd"/>
+  <rect x="270" y="125" width="60" height="22" rx="6" fill="#adb5bd"/>
+  <circle cx="300" cy="185" r="30" fill="#e9ecef"/>
+  <circle cx="300" cy="185" r="18" fill="#adb5bd"/>
+  <text x="300" y="275" font-family="Arial, sans-serif" font-size="22" fill="#6c757d" text-anchor="middle">Fotoğraf yok</text>
+</svg>

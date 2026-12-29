@@ -1,0 +1,71 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Sorular</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Sorular</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-comments me-1"></i>
+                            İlanlara sorulan bütün sorular
+                        </div>
+                        <div class="card-body">
+                            <table id="veriTablosu">
+                                <thead>
+                                    <tr>
+                                        <th>İlan</th>
+                                        <th>Soran</th>
+                                        <th>Soru</th>
+                                        <th>Cevap</th>
+                                        <th>Tarih</th>
+                                        <th>Durum</th>
+                                        <th>İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% sorular.forEach((s) => { %>
+                                        <tr>
+                                            <td><a href="/ilan/<%= s.ilan.slug %>#soru-<%= s.id %>"><%= s.ilan.baslik %></a></td>
+                                            <td><%= s.kullanici.adSoyad %></td>
+                                            <td class="soru-hucresi"><%= s.soru %></td>
+                                            <td class="soru-hucresi">
+                                                <% if (s.cevap) { %>
+                                                    <%= s.cevap %>
+                                                <% } else { %>
+                                                    <span class="text-muted">-</span>
+                                                <% } %>
+                                            </td>
+                                            <td><%= tarihFormatla(s.tarih) %></td>
+                                            <td>
+                                                <% if (s.cevap) { %>
+                                                    <span class="badge bg-success">Cevaplandı</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-warning text-dark">Cevap bekliyor</span>
+                                                <% } %>
+                                            </td>
+                                            <td class="islem-hucresi">
+                                                <button class="btn btn-danger btn-sm" type="button" title="Sil" data-bs-toggle="modal" data-bs-target="#silModal" data-sil-adi="<%= s.soru.length > 60 ? s.soru.substring(0, 60) + '...' : s.soru %>" data-sil-adres="/admin/sorular/<%= s.id %>/sil"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-sil-modal') %>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

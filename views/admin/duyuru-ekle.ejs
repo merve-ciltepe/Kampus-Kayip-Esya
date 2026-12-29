@@ -1,0 +1,41 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Duyuru Ekle</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="/admin/duyurular">Duyurular</a></li>
+                        <li class="breadcrumb-item active">Duyuru Ekle</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <form method="POST" action="/admin/duyuru-ekle" enctype="multipart/form-data">
+                                <%- include('../partials/csrf-alani') %>
+                                <%- include('../partials/duyuru-form') %>
+
+                                <div class="mb-4">
+                                    <label class="form-label" for="kapakResmi">Kapak resmi (isteğe bağlı)</label>
+                                    <input class="form-control" type="file" id="kapakResmi" name="kapakResmi" accept=".jpg,.jpeg,.png,.webp" />
+                                    <div class="form-text">JPG, PNG ya da WEBP; en fazla 5 MB. Seçmezsen varsayılan görsel kullanılır.</div>
+                                </div>
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-save me-1"></i>Kaydet</button>
+                                <a class="btn btn-secondary" href="/admin/duyurular">Vazgeç</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/classic/ckeditor.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/classic/translations/tr.js"></script>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

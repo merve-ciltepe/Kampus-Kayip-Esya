@@ -1,0 +1,30 @@
+<form method="POST" action="<%= duzenlenenId !== null ? '/admin/roller/' + duzenlenenId + '/duzenle' : '/admin/roller/ekle' %>">
+    <%- include('csrf-alani') %>
+    <%- include('form-hatalari') %>
+
+    <div class="mb-3">
+        <label class="form-label" for="ad">Rol adı</label>
+        <input class="form-control" type="text" id="ad" name="ad" minlength="2" maxlength="50" value="<%= values.ad %>" required />
+        <div class="form-text">Ekranda görünen ad; ör. "Güvenlik Görevlisi". Benzersiz olmalı.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="yetkiSeviyesi">Yetki seviyesi</label>
+        <select class="form-select" id="yetkiSeviyesi" name="yetkiSeviyesi" required <%= temelMi ? 'disabled' : '' %>>
+            <% Object.keys(yetkiAdlari).forEach((seviye) => { %>
+                <option value="<%= seviye %>" <%= seviye === values.yetkiSeviyesi ? 'selected' : '' %>><%= yetkiAdlari[seviye] %></option>
+            <% }) %>
+        </select>
+        <% if (temelMi) { %>
+            <div class="form-text">Bu temel bir rol; yetki seviyesi değiştirilemez.</div>
+        <% } else { %>
+            <div class="form-text">Kullanıcının neler yapabileceğini rol adı değil bu seviye belirler.</div>
+        <% } %>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="aciklama">Açıklama (isteğe bağlı)</label>
+        <textarea class="form-control" id="aciklama" name="aciklama" rows="2" maxlength="255"><%= values.aciklama %></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit"><i class="fas fa-save me-1"></i>Kaydet</button>
+    <a class="btn btn-secondary" href="/admin/roller">Vazgeç</a>
+</form>

@@ -1,0 +1,359 @@
+<%- include('../partials/head') %>
+<body class="bg-gray-100">
+    <%- include('../partials/navbar') %>
+
+    <header class="page-header hero-bolumu position-relative overflow-hidden">
+        <span class="mask bg-gradient-primary opacity-9"></span>
+        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-1" style="background-image: url('/static/vendor/soft-ui-design-system/img/shapes/pattern-lines.svg'); background-size: cover; pointer-events: none;" aria-hidden="true"></div>
+
+        <div class="container position-relative hero-icerik" style="z-index: 2;">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-12 col-lg-6">
+                    <span class="badge bg-white text-primary shadow-sm mb-3 px-3 py-2 border-radius-lg">
+                        <i class="bi-broadcast me-1"></i>Kampüs Güvenlik Ofisi · 7/24 Kayıp Eşya Radarı
+                    </span>
+                    <h1 class="display-4 fw-bolder text-white mb-3">
+                        Bir şey mi kaybettin?
+                    </h1>
+                    <p class="lead text-white opacity-9 mb-4">
+                        Kampüsün dört bir yanındaki kayıp ve bulunan eşyalar tek radarda. Bulunan eşyalar güvenlik ofisinde seni bekliyor; tarif et, doğrulayalım, teslim al.
+                    </p>
+
+                    <form class="hero-arama-cam d-flex align-items-center gap-2 mb-4" method="GET" action="/ilanlar" role="search">
+                        <i class="bi-search text-white ms-3 fs-5 opacity-8"></i>
+                        <input class="form-control text-white" type="text" name="q" placeholder="Eşya ara: kulaklık, cüzdan, öğrenci kartı..." aria-label="İlanlarda ara" />
+                        <button class="btn btn-white text-primary fw-bold mb-0 px-4 py-2 flex-shrink-0" type="submit">Ara</button>
+                    </form>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-white text-primary btn-lg mb-0 px-4 shadow-sm" href="/ilanlar">
+                            <i class="bi-grid me-1"></i>İlanlara göz at
+                        </a>
+                        <a class="btn btn-outline-white btn-lg mb-0 px-4" href="/ilan-ekle">
+                            <i class="bi-plus-circle me-1"></i>İlan ver
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="radar-karti shadow-lg">
+                        <div class="radar-ust-bar">
+                            <span><span class="radar-canli-nokta"></span>Kampüs Tarama Ekranı</span>
+                            <span class="badge rounded-pill radar-sinyal-rozeti fw-semibold">
+                                <%= ilanlar.length %> aktif sinyal
+                            </span>
+                        </div>
+
+                        <div class="radar-sahne" id="kampusRadarSahne">
+                            <svg class="radar-svg" viewBox="0 0 400 300" role="img" aria-label="Kampüs krokisi ve kayıp/bulundu ilan radarı">
+                                <defs>
+                                    <linearGradient id="radarIsinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0" />
+                                        <stop offset="65%" stop-color="#2DD4BF" stop-opacity="0.16" />
+                                        <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.48" />
+                                    </linearGradient>
+                                    <linearGradient id="radarIzGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#7C6FF6" stop-opacity="0" />
+                                        <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.18" />
+                                    </linearGradient>
+                                </defs>
+
+                                <circle cx="200" cy="150" r="45" fill="none" stroke="rgba(45,212,191,0.22)" stroke-dasharray="4 4" />
+                                <circle cx="200" cy="150" r="95" fill="none" stroke="rgba(45,212,191,0.2)" stroke-dasharray="5 4" />
+                                <circle cx="200" cy="150" r="145" fill="none" stroke="rgba(45,212,191,0.16)" />
+                                <line x1="200" y1="8" x2="200" y2="292" stroke="rgba(45,212,191,0.12)" />
+                                <line x1="20" y1="150" x2="380" y2="150" stroke="rgba(45,212,191,0.12)" />
+
+                                <path d="M96 78 L202 66 L306 92 L308 206 L200 162 L94 174 Z" fill="none" stroke="rgba(45,212,191,0.2)" stroke-width="1.8" />
+                                <path d="M94 174 L136 252 L200 222 L308 206" fill="none" stroke="rgba(45,212,191,0.16)" stroke-width="1.8" />
+
+                                <g fill="rgba(83,74,183,0.45)" stroke="rgba(45,212,191,0.45)" stroke-width="1.2">
+                                    <rect x="64" y="56" width="64" height="36" rx="8" />
+                                    <rect x="172" y="48" width="60" height="34" rx="8" />
+                                    <rect x="276" y="72" width="60" height="36" rx="8" />
+                                    <rect x="60" y="156" width="68" height="36" rx="8" />
+                                    <rect x="170" y="144" width="60" height="34" rx="8" />
+                                    <rect x="272" y="188" width="72" height="36" rx="8" />
+                                    <rect x="102" y="234" width="68" height="34" rx="8" />
+                                </g>
+
+                                <g fill="#E2FEFA" font-size="9.5" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">
+                                    <text x="96" y="78">Kütüphane</text>
+                                    <text x="202" y="69">A Blok</text>
+                                    <text x="306" y="94">B Blok</text>
+                                    <text x="94" y="178">Yemekhane</text>
+                                    <text x="200" y="165">Kantin</text>
+                                    <text x="308" y="210">Spor Salonu</text>
+                                    <text x="136" y="255">Otopark</text>
+                                </g>
+
+                                <g class="radar-tarama-grubu">
+                                    <path d="M200 150 L98 47 A145 145 0 0 1 200 5 Z" fill="url(#radarIzGrad)" />
+                                    <path d="M200 150 L200 5 A145 145 0 0 1 302 47 Z" fill="url(#radarIsinGrad)" />
+                                    <line x1="200" y1="150" x2="200" y2="5" stroke="#2DD4BF" stroke-width="2" stroke-opacity="0.9" />
+                                </g>
+                            </svg>
+
+                            <% if (ilanlar.length === 0) { %>
+                                <div class="radar-bos-mesaj">
+                                    <span>Şu an aktif sinyal yok</span>
+                                </div>
+                            <% } %>
+
+                            <div class="radar-ipucu" id="radarIpucu" role="status" aria-live="polite"></div>
+                        </div>
+
+                        <div class="radar-aciklama-cubugu">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="radar-renk-ornek">
+                                    <span class="radar-renk-daire" style="background-color: #1D9E75;"></span>Bulundu
+                                </span>
+                                <span class="radar-renk-ornek">
+                                    <span class="radar-renk-daire" style="background-color: #D85A30;"></span>Kayıp
+                                </span>
+                            </div>
+                            <span>Noktaya tıklayarak ilanı incele</span>
+                        </div>
+                    </div>
+
+                    <script type="application/json" id="radarIlanVerisi"><%- JSON.stringify(ilanlar.map((i) => ({
+                        baslik: i.baslik,
+                        slug: i.slug,
+                        tur: i.tur,
+                        konum: i.konum ? i.konum.ad : 'Kampüs'
+                    }))).replace(/</g, '\\u003c') %></script>
+                </div>
+            </div>
+        </div>
+
+        <div class="position-absolute w-100 z-index-1 bottom-0" style="line-height: 0; pointer-events: none;" aria-hidden="true">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 40" preserveAspectRatio="none" shape-rendering="auto" style="width: 100%; height: 64px;">
+                <defs>
+                    <path id="soft-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="moving-waves">
+                    <use href="#soft-wave" x="48" y="-1" fill="rgba(248,249,250,0.35)" />
+                    <use href="#soft-wave" x="48" y="3" fill="rgba(248,249,250,0.5)" />
+                    <use href="#soft-wave" x="48" y="7" fill="rgba(248,249,250,0.75)" />
+                    <use href="#soft-wave" x="48" y="11" fill="#F8F9FA" />
+                </g>
+            </svg>
+        </div>
+    </header>
+
+    <section class="position-relative istatistik-bolumu" style="z-index: 4;">
+        <div class="container">
+            <div class="card card-body blur shadow-blur border-0 py-3 px-4 istatistik-kapsayici">
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <div class="istatistik-kutu d-flex align-items-center gap-3 p-2">
+                            <div class="icon icon-shape icon-lg bg-gradient-turkuaz shadow text-center border-radius-xl d-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
+                                <i class="bi-check2-circle text-white fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="h2 fw-bolder text-gradient text-turkuaz mb-0" data-sayac="<%= teslimSayisi %>">0</div>
+                                <div class="text-sm text-secondary fw-semibold">Eşya sahibine ulaştı</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="istatistik-kutu d-flex align-items-center gap-3 p-2">
+                            <div class="icon icon-shape icon-lg bg-gradient-primary shadow text-center border-radius-xl d-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
+                                <i class="bi-broadcast text-white fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="h2 fw-bolder text-gradient text-primary mb-0" data-sayac="<%= ilanlar.length %>">0</div>
+                                <div class="text-sm text-secondary fw-semibold">Radarda güncel ilan</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="istatistik-kutu d-flex align-items-center gap-3 p-2">
+                            <div class="icon icon-shape icon-lg bg-gradient-mercan shadow text-center border-radius-xl d-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
+                                <i class="bi-megaphone text-white fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="h2 fw-bolder text-gradient text-mercan mb-0" data-sayac="<%= duyurular.length %>">0</div>
+                                <div class="text-sm text-secondary fw-semibold">Aktif güvenlik duyurusu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 mt-3 gorunur-animasyon">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-primary text-white px-3 py-2 mb-2 border-radius-lg">SÜREÇ</span>
+                <h2 class="bolum-baslik mb-2">Nasıl Çalışır?</h2>
+                <p class="text-secondary mb-0">Kayıp ve bulunan eşyalar 4 güvenli adımda sahibine teslim edilir.</p>
+            </div>
+
+            <div class="adimlar-kapsayici">
+                <svg class="adimlar-svg-yol" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="adimlar-yol-path" d="M 40 25 Q 200 5 350 25 T 660 25 T 960 25" />
+                </svg>
+
+                <div class="row g-4">
+                    <div class="col-12 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 adim-karti">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="icon icon-shape icon-md bg-gradient-primary shadow text-center border-radius-lg d-flex align-items-center justify-content-center" aria-hidden="true">
+                                        <i class="bi-search text-white fs-5"></i>
+                                    </div>
+                                    <span class="adim-numara">01</span>
+                                </div>
+                                <h5 class="fw-bold mb-2">İlanı Gör veya Ver</h5>
+                                <p class="text-sm text-secondary mb-0">Bulduğun ya da kaybettiğin eşyayı konum ve fotoğrafla paylaş; bulunanlarda gizli detay ekle.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 adim-karti">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="icon icon-shape icon-md bg-gradient-turkuaz shadow text-center border-radius-lg d-flex align-items-center justify-content-center" aria-hidden="true">
+                                        <i class="bi-shield-lock text-white fs-5"></i>
+                                    </div>
+                                    <span class="adim-numara">02</span>
+                                </div>
+                                <h5 class="fw-bold mb-2">Güvenlik Ofisine Bırak</h5>
+                                <p class="text-sm text-secondary mb-0">Bulunan eşyalar kampüs güvenlik ofisinde kayıt altına alınır ve güvenle saklanır.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 adim-karti">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="icon icon-shape icon-md bg-gradient-mercan shadow text-center border-radius-lg d-flex align-items-center justify-content-center" aria-hidden="true">
+                                        <i class="bi-chat-square-text text-white fs-5"></i>
+                                    </div>
+                                    <span class="adim-numara">03</span>
+                                </div>
+                                <h5 class="fw-bold mb-2">"Bu Eşya Benim" De</h5>
+                                <p class="text-sm text-secondary mb-0">Eşyanın sana ait olduğunu gösteren ayırt edici özellikleri talep formunda tarif et.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100 adim-karti">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="icon icon-shape icon-md bg-gradient-primary shadow text-center border-radius-lg d-flex align-items-center justify-content-center" aria-hidden="true">
+                                        <i class="bi-award text-white fs-5"></i>
+                                    </div>
+                                    <span class="adim-numara">04</span>
+                                </div>
+                                <h5 class="fw-bold mb-2">Doğrula ve Teslim Al</h5>
+                                <p class="text-sm text-secondary mb-0">Güvenlik ofisi tarifi gizli detayla karşılaştırıp onaylayınca eşyanı teslim al.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 gorunur-animasyon">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+                <div>
+                    <span class="badge bg-gradient-primary text-white px-3 py-1 mb-2 border-radius-lg">SON İLANLAR</span>
+                    <h2 class="bolum-baslik mb-1">Güncel Kayıp &amp; Bulundu İlanları</h2>
+                    <p class="text-secondary mb-0">Kartların üzerine gelerek büyüteçle detayları inceleyebilirsin</p>
+                </div>
+                <a class="btn btn-outline-primary btn-sm mb-0 px-3 py-2" href="/ilanlar">
+                    Tüm İlanlar <i class="bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+            <% if (ilanlar.length === 0) { %>
+                <div class="bos-durum bg-white shadow-sm">
+                    <i class="bi-inbox"></i>
+                    <p class="mb-0">Henüz onaylı ilan yok.</p>
+                </div>
+            <% } else { %>
+                <div class="row gx-4 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4">
+                    <% ilanlar.forEach((ilan) => { %>
+                        <%- include('../partials/ilan-karti', { ilan: ilan }) %>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <% if (galeriResimleri.length > 0) { %>
+        <section class="py-5 border-top gorunur-animasyon">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+                    <div>
+                        <span class="badge bg-gradient-primary text-white px-3 py-1 mb-2 border-radius-lg">GALERİDEN</span>
+                        <h2 class="bolum-baslik mb-1">Kampüs ve Ofis Kareleri</h2>
+                    </div>
+                    <a class="btn btn-outline-primary btn-sm mb-0 px-3 py-2" href="/galeri">
+                        Tüm Galeri <i class="bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="card border-0 shadow-sm p-2 bg-white border-radius-xl">
+                    <%- include('../partials/galeri-slider', { resimler: galeriResimleri, galeriAdi: 'ana-sayfa', boyut: 'kucuk' }) %>
+                </div>
+            </div>
+        </section>
+    <% } %>
+
+    <section class="py-5 bg-white border-top gorunur-animasyon">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+                <div>
+                    <span class="badge bg-gradient-mercan text-white px-3 py-1 mb-2 border-radius-lg">DUYURULAR</span>
+                    <h2 class="bolum-baslik mb-1">Güvenlik Ofisinden Haberler</h2>
+                </div>
+                <a class="btn btn-outline-primary btn-sm mb-0 px-3 py-2" href="/duyurular">
+                    Tüm Duyurular <i class="bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <% if (duyurular.length === 0) { %>
+                <div class="bos-durum">
+                    <i class="bi-megaphone"></i>
+                    <p class="mb-0">Şu an yayında duyuru yok.</p>
+                </div>
+            <% } %>
+            <div class="row g-4 row-cols-1 row-cols-md-3">
+                <% duyurular.forEach((duyuru) => { %>
+                    <div class="col">
+                        <div class="card duyuru-kart border-0 shadow-sm h-100">
+                            <div class="card-header p-0 mx-3 mt-3 position-relative z-index-1">
+                                <a href="/duyuru/<%= duyuru.slug %>" class="d-block blur-shadow-image">
+                                    <img class="img-fluid border-radius-lg duyuru-kapak w-100" src="<%= duyuruKapak(duyuru) %>" alt="<%= duyuru.baslik %>" loading="lazy" />
+                                </a>
+                            </div>
+                            <div class="card-body pt-3">
+                                <div class="text-xs text-primary fw-semibold mb-2">
+                                    <i class="bi-calendar3 me-1"></i><%= tarihFormatla(duyuru.tarih) %>
+                                </div>
+                                <h5 class="fw-bold mb-2">
+                                    <a href="/duyuru/<%= duyuru.slug %>" class="text-dark text-decoration-none"><%= duyuru.baslik %></a>
+                                </h5>
+                                <p class="text-sm text-secondary mb-0"><%= duyuru.ozet %></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0 pb-3">
+                                <a class="text-primary fw-semibold text-sm text-decoration-none icon-move-right" href="/duyuru/<%= duyuru.slug %>">
+                                    Devamını oku <i class="bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+    <script src="/static/js/radar.js"></script>
+</body>
+</html>

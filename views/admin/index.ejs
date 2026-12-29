@@ -1,0 +1,298 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Dashboard</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">Genel bakış</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+
+                    <div class="row">
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-primary text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.toplamIlan %></div>
+                                    Toplam ilan
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="/admin/ilanlar">Ayrıntılar</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-warning text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.onayBekleyen %></div>
+                                    Onay bekleyen
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="#onayBekleyenler">Ayrıntılar</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-success text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.aktif %></div>
+                                    Aktif ilan
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="/admin/ilanlar">Ayrıntılar</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-danger text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.teslimEdilen %></div>
+                                    Teslim edilen
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="/admin/ilanlar">Ayrıntılar</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-dark text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.kullanici %></div>
+                                    Kullanıcı
+                                </div>
+                                <% if (isAdmin) { %>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                        <a class="small text-white stretched-link" href="/admin/kullanicilar">Ayrıntılar</a>
+                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-warning text-dark mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.bekleyenTalep %></div>
+                                    Bekleyen talep
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-dark stretched-link" href="/admin/talepler">Ayrıntılar</a>
+                                    <div class="small text-dark"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-danger text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.onayBekleyenKullanici %></div>
+                                    Onay bekleyen kullanıcı
+                                </div>
+                                <% if (isAdmin) { %>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                        <a class="small text-white stretched-link" href="/admin/kullanicilar?onay=bekleyen">Ayrıntılar</a>
+                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-info text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.aktifDuyuru %></div>
+                                    Aktif duyuru
+                                </div>
+                                <% if (isAdmin) { %>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                        <a class="small text-white stretched-link" href="/admin/duyurular">Ayrıntılar</a>
+                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-secondary text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.galeriResmi %></div>
+                                    Galeri resmi
+                                </div>
+                                <% if (isAdmin) { %>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                        <a class="small text-white stretched-link" href="/admin/galeri">Ayrıntılar</a>
+                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="col-xl col-md-6">
+                            <div class="card bg-primary text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ozet.cevapsizSoru %></div>
+                                    Cevapsız soru
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="/admin/sorular">Ayrıntılar</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-4 col-md-6">
+                            <div class="card bg-success text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ziyaretciSayilari.bugun %></div>
+                                    Bugünkü ziyaret
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-md-6">
+                            <div class="card bg-dark text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= ziyaretciSayilari.toplam %></div>
+                                    Toplam ziyaret
+                                    <div class="small">(aynı IP <%= ziyaretAraligiSaat %> saat içinde tekrar sayılmaz)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-md-6">
+                            <div class="card bg-warning text-white mb-4">
+                                <div class="card-body">
+                                    <div class="ozet-sayi"><%= onlineSayilari.toplam %></div>
+                                    Şu an online
+                                    <div class="small">(<%= onlineSayilari.girisYapmis %> giriş yapmış / <%= onlineSayilari.misafir %> misafir, son 5 dakika)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-bar me-1"></i>
+                            Son 7 günün ziyaretleri (IP kontrollü)
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Tarih</th>
+                                            <th>Gün</th>
+                                            <th>Ziyaret</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% sonYediGun.forEach((g) => { %>
+                                            <tr class="<%= g.tarih === bugunTarihi() ? 'fw-bold' : '' %>">
+                                                <td><%= tarihFormatla(g.tarih) %></td>
+                                                <td><%= new Date(g.tarih + "T00:00:00").toLocaleDateString("tr-TR", { weekday: "long" }) %><%= g.tarih === bugunTarihi() ? " (bugün)" : "" %></td>
+                                                <td><%= g.sayi %></td>
+                                            </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-hand-paper me-1"></i>Bekleyen talepler (son 5)</span>
+                            <a class="btn btn-outline-dark btn-sm" href="/admin/talepler">Tümü</a>
+                        </div>
+                        <div class="card-body">
+                            <% if (sonBekleyenTalepler.length === 0) { %>
+                                <p class="bos-durum mb-0">Bekleyen talep yok.</p>
+                            <% } else { %>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>İlan</th>
+                                                <th>Talep eden</th>
+                                                <th>Tarih</th>
+                                                <th>İşlem</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% sonBekleyenTalepler.forEach((t) => { %>
+                                                <tr>
+                                                    <td><%= t.ilan.baslik %></td>
+                                                    <td><%= t.talepEden.adSoyad %></td>
+                                                    <td><%= new Date(t.createdAt).toLocaleString("tr-TR") %></td>
+                                                    <td class="islem-hucresi">
+                                                        <a class="btn btn-primary btn-sm" href="/admin/talepler/<%= t.id %>"><i class="fas fa-search me-1"></i>İncele</a>
+                                                    </td>
+                                                </tr>
+                                            <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4" id="onayBekleyenler">
+                        <div class="card-header">
+                            <i class="fas fa-clock me-1"></i>
+                            Onay bekleyen ilanlar
+                        </div>
+                        <div class="card-body">
+                            <% if (onayBekleyenler.length === 0) { %>
+                                <p class="bos-durum mb-0">Onay bekleyen ilan yok.</p>
+                            <% } else { %>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Başlık</th>
+                                                <th>Tür</th>
+                                                <th>Kategori</th>
+                                                <th>Konum</th>
+                                                <th>Tarih</th>
+                                                <th>İlanı açan</th>
+                                                <th>İşlem</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% onayBekleyenler.forEach((ilan) => { %>
+                                                <tr>
+                                                    <td><%= ilan.baslik %></td>
+                                                    <td><span class="badge <%= ilan.tur === 'Kayıp' ? 'bg-danger' : 'bg-success' %>"><%= ilan.tur %></span></td>
+                                                    <td><%= ilan.kategori.ad %></td>
+                                                    <td><%= ilan.konum.ad %></td>
+                                                    <td><%= tarihFormatla(ilan.tarih) %></td>
+                                                    <td><%= ilan.kullanici.adSoyad %></td>
+                                                    <td class="islem-hucresi">
+                                                        <a class="btn btn-outline-secondary btn-sm" href="/ilan/<%= ilan.slug %>" title="Önizle"><i class="fas fa-eye"></i></a>
+                                                        <form class="d-inline" method="POST" action="/admin/ilanlar/<%= ilan.id %>/onayla">
+                                                            <%- include('../partials/csrf-alani') %>
+                                                            <input type="hidden" name="donus" value="/admin" />
+                                                            <button class="btn btn-success btn-sm" type="submit"><i class="fas fa-check me-1"></i>Onayla</button>
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "İlanı Düzenle",
+        altBaslik: values.baslik
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="alert alert-warning">
+                        <i class="bi-exclamation-triangle me-1"></i>
+                        Değişiklikleri kaydettiğinde ilanın <strong>yeniden onaya düşer</strong> ve güvenlik ofisi onaylayana kadar sitede görünmez.
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <form method="POST" action="/profil/ilan/<%= ilanId %>/duzenle" enctype="multipart/form-data">
+                                <%- include('../partials/csrf-alani') %>
+                                <%- include('../partials/ilan-form') %>
+                                <%- include('../partials/ilan-fotograf-alani') %>
+
+                                <div class="d-flex gap-2">
+                                    <a class="btn btn-outline-secondary w-50" href="/profil/ilanlarim">Vazgeç</a>
+                                    <button class="btn btn-dark w-50" type="submit">Kaydet</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+    <script src="/static/js/ilan-ekle.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<%- include('form-hatalari') %>
+
+<div class="mb-3">
+    <label class="form-label" for="tur">İlan türü</label>
+    <select class="form-select" id="tur" name="tur" required>
+        <option value="" disabled <%= values.tur === '' ? 'selected' : '' %>>Seçiniz</option>
+        <option value="Kayıp" <%= values.tur === 'Kayıp' ? 'selected' : '' %>>Kayıp – eşyamı kaybettim</option>
+        <option value="Bulundu" <%= values.tur === 'Bulundu' ? 'selected' : '' %>>Bulundu – bir eşya buldum</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label class="form-label" for="baslik">Başlık</label>
+    <input class="form-control" type="text" id="baslik" name="baslik" placeholder="Örn: Siyah Casio saat" minlength="5" maxlength="100" value="<%= values.baslik %>" required />
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label" for="kategoriId">Kategori</label>
+        <select class="form-select" id="kategoriId" name="kategoriId" required>
+            <option value="" disabled <%= values.kategoriId === '' ? 'selected' : '' %>>Seçiniz</option>
+            <% kategoriler.forEach((kategori) => { %>
+                <option value="<%= kategori.id %>" <%= String(kategori.id) === values.kategoriId ? 'selected' : '' %>><%= kategori.ad %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label" for="konumId">Konum</label>
+        <select class="form-select" id="konumId" name="konumId" required>
+            <option value="" disabled <%= values.konumId === '' ? 'selected' : '' %>>Seçiniz</option>
+            <% konumlar.forEach((konum) => { %>
+                <option value="<%= konum.id %>" <%= String(konum.id) === values.konumId ? 'selected' : '' %>><%= konum.ad %></option>
+            <% }) %>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label" for="tarih">Kaybedildiği / bulunduğu tarih</label>
+    <input class="form-control" type="date" id="tarih" name="tarih" max="<%= bugunTarihi() %>" value="<%= values.tarih %>" required />
+</div>
+
+<div class="mb-3">
+    <label class="form-label" for="aciklama">Açıklama</label>
+    <textarea class="form-control" id="aciklama" name="aciklama" rows="4" maxlength="2000" placeholder="Eşyayı ve nerede/nasıl kaybolduğunu ya da bulunduğunu anlat" required><%= values.aciklama %></textarea>
+</div>
+
+<div class="mb-3 <%= values.tur === 'Bulundu' ? '' : 'd-none' %>" id="gizliDetayAlani">
+    <label class="form-label" for="gizliDetay">Gizli detay</label>
+    <textarea class="form-control" id="gizliDetay" name="gizliDetay" rows="2" maxlength="1000" placeholder="Örn: Kayışın içinde A.K. yazıyor"><%= values.gizliDetay %></textarea>
+    <div class="form-text"><i class="<%= locals.kilitIkonu || 'bi-lock' %> me-1"></i>Bu bilgi sadece güvenlik ofisi tarafından görülür. Eşyanın gerçek sahibini doğrulamak için kullanılır. Sadece "Bulundu" ilanlarında kaydedilir.</div>
+</div>

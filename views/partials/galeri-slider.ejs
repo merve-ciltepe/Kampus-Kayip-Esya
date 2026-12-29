@@ -1,0 +1,15 @@
+<div class="swiper galeri-slider galeri-slider-<%= boyut %> rounded shadow-sm">
+    <div class="swiper-wrapper">
+        <% resimler.forEach((resim) => { %>
+            <div class="swiper-slide">
+                <a class="glightbox" href="<%= resim.resim %>" data-gallery="<%= galeriAdi %>" data-baslik="<%= resim.baslik %>" data-description="<%= tarihFormatla(resim.tarih) %>">
+                    <img class="galeri-slider-resim" src="<%= resim.resim %>" alt="<%= resim.baslik %>" />
+                </a>
+                <div class="galeri-slider-baslik"><%= resim.baslik %></div>
+            </div>
+        <% }) %>
+    </div>
+    <div class="swiper-button-prev" aria-label="Önceki resim"></div>
+    <div class="swiper-button-next" aria-label="Sonraki resim"></div>
+    <div class="swiper-pagination"></div>
+</div>

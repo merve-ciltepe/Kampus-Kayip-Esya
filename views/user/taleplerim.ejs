@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "Taleplerim",
+        altBaslik: "\"Bu eşya benim\" taleplerin ve sonuçları"
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <h2 class="fw-bolder mb-3">Taleplerim <span class="badge bg-secondary fs-6 align-middle"><%= talepler.length %></span></h2>
+                    <%- include('../partials/profil-talep-listesi', { donus: '/profil/taleplerim' }) %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

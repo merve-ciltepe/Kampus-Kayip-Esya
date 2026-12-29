@@ -1,0 +1,68 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "Site Haritası",
+        altBaslik: "Sitedeki bütün bölümler tek sayfada."
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <h2 class="h5 fw-bolder"><i class="bi-signpost me-1"></i>Sayfalar</h2>
+                    <ul class="site-haritasi-liste">
+                        <% sayfalar.forEach((s) => { %>
+                            <li><a href="<%= s.adres %>"><%= s.baslik %></a></li>
+                        <% }) %>
+                    </ul>
+
+                    <h2 class="h5 fw-bolder mt-4"><i class="bi-tags me-1"></i>Kategoriler</h2>
+                    <ul class="site-haritasi-liste">
+                        <% kategoriler.forEach((k) => { %>
+                            <li><a href="<%= k.adres %>"><%= k.baslik %></a></li>
+                        <% }) %>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <h2 class="h5 fw-bolder"><i class="bi-search me-1"></i>İlanlar <span class="badge bg-secondary"><%= ilanlar.length %></span></h2>
+                    <% if (ilanlar.length === 0) { %>
+                        <p class="text-muted">Henüz yayında ilan yok.</p>
+                    <% } else { %>
+                        <ul class="site-haritasi-liste">
+                            <% ilanlar.forEach((i) => { %>
+                                <li>
+                                    <a href="<%= i.adres %>"><%= i.baslik %></a>
+                                    <span class="small text-muted">(<%= i.tur %>, <%= tarihFormatla(i.tarih) %>)</span>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    <% } %>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <h2 class="h5 fw-bolder"><i class="bi-megaphone me-1"></i>Duyurular <span class="badge bg-secondary"><%= duyurular.length %></span></h2>
+                    <% if (duyurular.length === 0) { %>
+                        <p class="text-muted">Şu an yayında duyuru yok.</p>
+                    <% } else { %>
+                        <ul class="site-haritasi-liste">
+                            <% duyurular.forEach((d) => { %>
+                                <li>
+                                    <a href="<%= d.adres %>"><%= d.baslik %></a>
+                                    <span class="small text-muted">(<%= tarihFormatla(d.tarih) %>)</span>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    <% } %>
+                    <p class="small text-muted mt-4"><i class="bi-filetype-xml me-1"></i>Arama motorları için: <a href="/sitemap.xml">sitemap.xml</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<footer class="footer site-footer pt-5 pb-4 mt-5 border-top bg-white">
+    <div class="container">
+        <div class="row g-4 pb-4 border-bottom">
+            <div class="col-12 col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="icon icon-shape icon-sm bg-gradient-primary shadow text-center border-radius-md d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                        <i class="bi-broadcast text-white" style="font-size: 0.95rem;"></i>
+                    </span>
+                    <h5 class="mb-0 font-weight-bolder"><%= siteAdi %></h5>
+                </div>
+                <p class="text-sm text-secondary mb-0">
+                    Kampüs genelinde kaybolan ve bulunan eşyaları tek radarda buluşturan, güvenlik ofisi doğrulamalı teslim platformu.
+                </p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <h6 class="text-sm font-weight-bolder mb-3">Hızlı Bağlantılar</h6>
+                <ul class="flex-column nav">
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/ilanlar">İlanlar</a></li>
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/duyurular">Duyurular</a></li>
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/galeri">Galeri</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <h6 class="text-sm font-weight-bolder mb-3">Bilgi ve Harita</h6>
+                <ul class="flex-column nav">
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/site-haritasi">Site Haritası</a></li>
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/cerez-politikasi">Çerez Politikası</a></li>
+                    <li class="nav-item"><a class="nav-link ps-0 py-1 text-sm text-secondary" href="/auth/giris">Giriş Yap</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <h6 class="text-sm font-weight-bolder mb-3">Canlı Ziyaretçi Sayaçları</h6>
+                <div class="row g-2">
+                    <div class="col-4">
+                        <div class="card card-body p-2 shadow-sm border border-radius-lg text-center h-100">
+                            <div class="icon icon-shape icon-xs bg-gradient-primary shadow text-center border-radius-md mx-auto mb-1 d-flex align-items-center justify-content-center" aria-hidden="true">
+                                <i class="bi-calendar-day text-white" style="font-size: 0.7rem;"></i>
+                            </div>
+                            <div class="fw-bold text-dark lh-sm"><%= ziyaretci ? ziyaretci.bugun : "—" %></div>
+                            <div class="text-xs text-secondary">Bugün</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="card card-body p-2 shadow-sm border border-radius-lg text-center h-100">
+                            <div class="icon icon-shape icon-xs bg-gradient-turkuaz shadow text-center border-radius-md mx-auto mb-1 d-flex align-items-center justify-content-center" aria-hidden="true">
+                                <i class="bi-people text-white" style="font-size: 0.7rem;"></i>
+                            </div>
+                            <div class="fw-bold text-dark lh-sm"><%= ziyaretci ? ziyaretci.toplam : "—" %></div>
+                            <div class="text-xs text-secondary">Toplam</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="card card-body p-2 shadow-sm border border-radius-lg text-center h-100">
+                            <div class="icon icon-shape icon-xs bg-gradient-mercan shadow text-center border-radius-md mx-auto mb-1 d-flex align-items-center justify-content-center" aria-hidden="true">
+                                <i class="bi-broadcast text-white" style="font-size: 0.7rem;"></i>
+                            </div>
+                            <div class="fw-bold text-dark lh-sm"><%= online.toplam %></div>
+                            <div class="text-xs text-secondary">Online</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 text-xs text-secondary">
+            <span>&copy; <%= new Date().getFullYear() %> <%= siteAdi %>. Tüm hakları saklıdır.</span>
+            <span>Kampüs Güvenlik Ofisi Koordinasyonuyla</span>
+        </div>
+    </div>
+</footer>
+
+<% if (!cerezOnaylandi) { %>
+    <div class="cerez-bandi shadow-lg" id="cerezBandi">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 px-4">
+            <span class="small text-white"><i class="bi-info-circle me-1 text-info"></i>Bu site, düzgün çalışması için çerezler kullanır.</span>
+            <div class="d-flex align-items-center gap-3">
+                <a class="link-light small" href="/cerez-politikasi">Çerez Politikası</a>
+                <button class="btn btn-turkuaz btn-sm mb-0 px-3" type="button" id="cerezTamam">Tamam</button>
+            </div>
+        </div>
+    </div>
+<% } %>

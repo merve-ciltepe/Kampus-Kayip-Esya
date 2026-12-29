@@ -1,0 +1,65 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Duyuruyu Düzenle</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="/admin/duyurular">Duyurular</a></li>
+                        <li class="breadcrumb-item active"><%= values.baslik %></li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <form method="POST" action="/admin/duyurular/<%= duyuruId %>/duzenle" enctype="multipart/form-data">
+                                <%- include('../partials/csrf-alani') %>
+                                <%- include('../partials/duyuru-form') %>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="slug">Slug (duyurunun adresi)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">/duyuru/</span>
+                                        <input class="form-control" type="text" id="slug" name="slug" maxlength="200" value="<%= values.slug %>" />
+                                    </div>
+                                    <div class="form-text">Boş bırakırsan başlıktan yeniden üretilir. Türkçe karakterler ve boşluklar otomatik düzeltilir.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Mevcut kapak resmi</label>
+                                    <% if (kapakResmi) { %>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img class="duyuru-form-resim rounded border" src="<%= kapakResmi %>" alt="Mevcut kapak resmi" />
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="kapakKaldir" name="kapakKaldir" value="1" <%= values.kapakKaldir ? 'checked' : '' %> />
+                                                <label class="form-check-label" for="kapakKaldir">Mevcut resmi kaldır (varsayılan görsel kullanılsın)</label>
+                                            </div>
+                                        </div>
+                                    <% } else { %>
+                                        <div class="text-muted small"><i class="fas fa-image me-1"></i>Kapak resmi yok; sitede varsayılan görsel gösteriliyor.</div>
+                                    <% } %>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label" for="kapakResmi"><%= kapakResmi ? 'Yeni kapak resmi (eskisinin yerine geçer)' : 'Kapak resmi ekle' %></label>
+                                    <input class="form-control" type="file" id="kapakResmi" name="kapakResmi" accept=".jpg,.jpeg,.png,.webp" />
+                                    <div class="form-text">JPG, PNG ya da WEBP; en fazla 5 MB. Seçmezsen mevcut resim kalır.</div>
+                                </div>
+                                <a class="btn btn-secondary" href="/admin/duyurular">Vazgeç</a>
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-save me-1"></i>Kaydet</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/classic/ckeditor.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.2.0/classic/translations/tr.js"></script>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

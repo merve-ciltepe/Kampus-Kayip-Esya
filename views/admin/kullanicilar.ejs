@@ -1,0 +1,124 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Kullanıcılar</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Kullanıcılar</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <form class="row g-2 align-items-end" method="GET" action="/admin/kullanicilar">
+                                <div class="col-sm-4 col-lg-3">
+                                    <label class="form-label small" for="rolFiltresi">Rol</label>
+                                    <select class="form-select form-select-sm" id="rolFiltresi" name="rol">
+                                        <option value="">Hepsi</option>
+                                        <% roller.forEach((r) => { %>
+                                            <option value="<%= r.id %>" <%= filtre.rol === r.id ? 'selected' : '' %>><%= r.ad %></option>
+                                        <% }) %>
+                                    </select>
+                                </div>
+                                <div class="col-sm-4 col-lg-3">
+                                    <label class="form-label small" for="onayFiltresi">Onay durumu</label>
+                                    <select class="form-select form-select-sm" id="onayFiltresi" name="onay">
+                                        <option value="">Hepsi</option>
+                                        <option value="bekleyen" <%= filtre.onay === 'bekleyen' ? 'selected' : '' %>>Onay bekleyenler</option>
+                                        <option value="onayli" <%= filtre.onay === 'onayli' ? 'selected' : '' %>>Onaylılar</option>
+                                    </select>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-dark btn-sm" type="submit"><i class="fas fa-filter me-1"></i>Filtrele</button>
+                                    <a class="btn btn-outline-secondary btn-sm" href="/admin/kullanicilar">Temizle</a>
+                                </div>
+                                <div class="col-auto ms-auto">
+                                    <a class="btn btn-warning btn-sm" href="/admin/kullanicilar?onay=bekleyen"><i class="fas fa-user-clock me-1"></i>Onay bekleyenler (<%= bekleyenSayisi %>)</a>
+                                    <a class="btn btn-primary btn-sm" href="/admin/kullanicilar/ekle"><i class="fas fa-user-plus me-1"></i>Yeni Kullanıcı</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-users me-1"></i>
+                            Kayıtlı kullanıcılar (<%= kullanicilar.length %>)
+                        </div>
+                        <div class="card-body">
+                            <% if (kullanicilar.length === 0) { %>
+                                <p class="text-muted mb-0">Bu filtreye uyan kullanıcı yok.</p>
+                            <% } else { %>
+                                <table id="veriTablosu">
+                                    <thead>
+                                        <tr>
+                                            <th>Ad Soyad</th>
+                                            <th>E-posta</th>
+                                            <th>Rol</th>
+                                            <th>Onay</th>
+                                            <th>Kayıt tarihi</th>
+                                            <th>İlan</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% kullanicilar.forEach((kisi) => { %>
+                                            <% const kendisiMi = kisi.id === kullanici.id; %>
+                                            <tr>
+                                                <td>
+                                                    <%= kisi.adSoyad %>
+                                                    <% if (kendisiMi) { %><span class="badge bg-secondary ms-1">Siz</span><% } %>
+                                                </td>
+                                                <td><%= kisi.email %></td>
+                                                <td>
+                                                    <span class="badge <%= kisi.rol.yetkiSeviyesi === 'admin' ? 'bg-dark' : (kisi.rol.yetkiSeviyesi === 'moderator' ? 'bg-primary' : 'bg-info text-dark') %>"><%= kisi.rol.ad %></span>
+                                                </td>
+                                                <td>
+                                                    <% if (kisi.onayli) { %>
+                                                        <span class="badge bg-success">Onaylı</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-warning text-dark">Onay bekliyor</span>
+                                                    <% } %>
+                                                </td>
+                                                <td><%= new Date(kisi.createdAt).toLocaleDateString("tr-TR") %></td>
+                                                <td><%= kisi.ilanSayisi %></td>
+                                                <td class="islem-hucresi">
+                                                    <a class="btn btn-outline-dark btn-sm" href="/admin/kullanicilar/<%= kisi.id %>/duzenle" title="Düzenle"><i class="fas fa-pen"></i></a>
+                                                    <% if (!kisi.onayli) { %>
+                                                        <form class="d-inline" method="POST" action="/admin/kullanicilar/<%= kisi.id %>/onayla">
+                                                            <%- include('../partials/csrf-alani') %>
+                                                            <input type="hidden" name="donus" value="/admin/kullanicilar" />
+                                                            <button class="btn btn-success btn-sm" type="submit" title="Onayla"><i class="fas fa-check me-1"></i>Onayla</button>
+                                                        </form>
+                                                    <% } else if (!kendisiMi) { %>
+                                                        <form class="d-inline" method="POST" action="/admin/kullanicilar/<%= kisi.id %>/onay-kaldir" onsubmit="return confirm('Bu kullanıcı pasifleştirilsin mi? Tekrar onaylanana kadar giriş yapamaz.');">
+                                                            <%- include('../partials/csrf-alani') %>
+                                                            <input type="hidden" name="donus" value="/admin/kullanicilar" />
+                                                            <button class="btn btn-outline-warning btn-sm" type="submit" title="Pasifleştir (onayı kaldır)"><i class="fas fa-user-slash me-1"></i>Pasifleştir</button>
+                                                        </form>
+                                                    <% } %>
+                                                    <% if (!kendisiMi) { %>
+                                                        <button class="btn btn-danger btn-sm" type="button" title="Sil" data-bs-toggle="modal" data-bs-target="#silModal" data-sil-adi="<%= kisi.adSoyad %>" data-sil-adres="/admin/kullanicilar/<%= kisi.id %>/sil"><i class="fas fa-trash"></i></button>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-sil-modal') %>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

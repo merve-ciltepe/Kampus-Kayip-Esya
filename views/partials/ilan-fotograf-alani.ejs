@@ -1,0 +1,22 @@
+<% if (locals.fotograflar && fotograflar.length > 0) { %>
+    <div class="mb-3">
+        <label class="form-label">Mevcut fotoğraflar</label>
+        <div class="row g-2">
+            <% fotograflar.forEach((foto) => { %>
+                <div class="col-4 col-md-3">
+                    <img class="img-fluid rounded border form-fotograf" src="<%= foto.dosyaYolu %>" alt="İlan fotoğrafı" />
+                    <div class="form-check mt-1">
+                        <input class="form-check-input" type="checkbox" name="silinecekFotograflar" value="<%= foto.id %>" id="foto<%= foto.id %>" <%= silinecekIdler.includes(foto.id) ? 'checked' : '' %> />
+                        <label class="form-check-label small" for="foto<%= foto.id %>">Sil</label>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+<% } %>
+
+<div class="mb-3">
+    <label class="form-label" for="fotograflar"><%= locals.fotograflar ? 'Yeni fotoğraf ekle' : 'Fotoğraflar' %></label>
+    <input class="form-control" type="file" id="fotograflar" name="fotograflar" accept=".jpg,.jpeg,.png,.webp" multiple />
+    <div class="form-text">JPG, PNG ya da WEBP; her biri en fazla 5 MB; bir ilanda toplam en fazla 5 fotoğraf. Fotoğraf eklemek zorunlu değil.</div>
+</div>

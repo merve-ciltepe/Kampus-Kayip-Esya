@@ -1,0 +1,28 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Kullanıcı Düzenle</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="/admin/kullanicilar">Kullanıcılar</a></li>
+                        <li class="breadcrumb-item active">Kullanıcı Düzenle</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <%- include('../partials/kullanici-form') %>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

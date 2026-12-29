@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "İlanlarım",
+        altBaslik: "Açtığın kayıp ve bulundu ilanları"
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="fw-bolder mb-0">İlanlarım <span class="badge bg-secondary fs-6 align-middle"><%= ilanlar.length %></span></h2>
+                        <a class="btn btn-dark btn-sm" href="/ilan-ekle"><i class="bi-plus-lg me-1"></i>İlan Ekle</a>
+                    </div>
+                    <%- include('../partials/profil-ilan-listesi', { donus: '/profil/ilanlarim' }) %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

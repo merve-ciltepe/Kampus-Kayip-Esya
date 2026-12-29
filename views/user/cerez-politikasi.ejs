@@ -1,0 +1,80 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "Çerez Politikası",
+        altBaslik: "Bu sitenin tarayıcınıza kaydettiği çerezler ve ne işe yaradıkları."
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <p>
+                Çerez (cookie), bir sitenin tarayıcınıza kaydettiği küçük bir metindir. Tarayıcınız bu metni
+                siteye her istekte geri gönderir; böylece site sizi sayfalar arasında tanır.
+                Bu site <strong>reklam ya da takip çerezi kullanmaz</strong>; kullandığı çerezlerin hepsi aşağıda.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Çerez adı</th>
+                            <th>Ne işe yarar?</th>
+                            <th>Süresi</th>
+                            <th>httpOnly</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>connect.sid</code></td>
+                            <td>
+                                Oturum (session) çerezi. İçinde sadece oturumunuzun imzalı numarası var; giriş yapıp
+                                yapmadığınız ve formların güvenlik anahtarı sunucuda saklanır. Giriş yapmak ve formları
+                                göndermek için gereklidir. Footer'daki "Online" sayısı da bu numarayla hesaplanır
+                                (son 5 dakikada istek gönderen oturumlar; sadece sunucunun belleğinde tutulur).
+                            </td>
+                            <td>Tarayıcı kapanınca silinir. Girişte "Beni hatırla" seçilirse 30 gün.</td>
+                            <td><span class="badge bg-success">Evet</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>hatirlananEmail</code></td>
+                            <td>
+                                Girişte "Beni hatırla" seçilirse e-posta adresiniz giriş formunda hazır gelsin diye
+                                tutulur. <strong>Şifreniz çereze yazılmaz.</strong> "Beni hatırla" seçilmeden giriş
+                                yapılınca silinir.
+                            </td>
+                            <td>30 gün</td>
+                            <td><span class="badge bg-success">Evet</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>cerez_onay</code></td>
+                            <td>Sayfanın altındaki çerez bildirimine "Tamam" dediğinizi hatırlar; bildirim tekrar çıkmaz.</td>
+                            <td>1 yıl</td>
+                            <td><span class="badge bg-secondary">Hayır</span> (tarayıcıdaki kısa bir JavaScript yazar)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="h5 fw-bolder mt-4">Ziyaret sayımı ve IP adresi</h2>
+            <p>
+                Footer'daki ziyaret sayıları için <strong>ziyaret sayımı amacıyla IP adresiniz saklanır</strong>
+                (ziyaret zamanıyla birlikte). Aynı IP adresinden gelen ziyaret, son sayılan ziyaretten itibaren
+                <%= ziyaretAraligiSaat %> saat
+                geçmeden tekrar sayılmaz. IP adresi başka hiçbir amaçla kullanılmaz ve kimseyle paylaşılmaz;
+                bunun için çerez kullanılmaz.
+            </p>
+
+            <p class="small text-muted mb-0">
+                <strong>httpOnly</strong> çerezleri sayfadaki JavaScript okuyamaz; sadece tarayıcı ile sunucu arasında
+                gider gelir. Çerezleri tarayıcınızın ayarlarından istediğiniz zaman silebilirsiniz; silerseniz
+                oturumunuz kapanır ve çerez bildirimi tekrar görünür.
+            </p>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

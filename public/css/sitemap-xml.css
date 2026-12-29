@@ -1,0 +1,85 @@
+/*
+ * DOSYA: public/css/sitemap-xml.css   (tarayıcıdan adresi: /static/css/sitemap-xml.css)
+ * GÖREVİ: (9. aşama) XSL'i desteklemeyen tarayıcılar için YEDEK görünüm. sitemap.xml'in başındaki
+ *         ikinci xml-stylesheet satırı (type="text/css") bu dosyayı bağlar. Tarayıcı XML'i HTML'e
+ *         çeviremese bile XML etiketlerine doğrudan CSS uygulayabilir: her <url> bir kart, başlık
+ *         kalın, adres gri görünür; ham kod ağacı görünmez.
+ *         (XML etiketlerinin HTML gibi hazır görünüşü yoktur; hepsine display değerini biz veriyoruz.)
+ *         CSS ile link tıklanabilir yapılamaz; tıklanabilir liste için navbar'daki "Site Haritası"
+ *         paneli var (public/js/site-haritasi-paneli.js).
+ * BU DOSYAYI KULLANANLAR: controller/site.js → sitemapXml (xml-stylesheet satırı)
+ * BU DOSYANIN KULLANDIKLARI: yok
+ */
+
+/* Ad alanları (namespace): "site|baslik" → bizim ad alanımızdaki <site:baslik> etiketi.
+   Varsayılan ad alanı sitemap standardınınki (url, loc, lastmod). */
+@namespace url("http://www.sitemaps.org/schemas/sitemap/0.9");
+@namespace site url("urn:kampus-kayip-esya:sitemap");
+
+urlset {
+    display: block;
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #212529;
+}
+
+/* Sayfanın üstüne açıklama (XML'de başlık etiketi olmadığı için ::before ile) */
+urlset::before {
+    content: "XML Site Haritası — arama motorları için hazırlanmış dosyanın okunaklı hali";
+    display: block;
+    background: #212529;
+    color: #fff;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* XML'de sıra loc, lastmod, bolum, baslik (sitemap standardı ek etiketleri sona koymayı istiyor).
+   Ekranda bölüm ve başlık üstte görünsün diye flex + order ile sırayı değiştiriyoruz. */
+url {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+}
+
+site|bolum {
+    display: inline-block;
+    background: #6c757d;
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+    margin-right: 8px;
+    order: 1;
+}
+
+site|baslik {
+    display: block;
+    font-weight: bold;
+    order: 2;
+}
+
+loc {
+    display: block;
+    order: 3;
+    flex-basis: 100%;
+    color: #6c757d;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+lastmod {
+    display: block;
+    order: 4;
+    flex-basis: 100%;
+    color: #adb5bd;
+    font-size: 0.75rem;
+}

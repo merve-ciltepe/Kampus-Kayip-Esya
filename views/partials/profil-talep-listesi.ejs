@@ -1,0 +1,71 @@
+<% if (talepler.length === 0) { %>
+    <p class="bos-durum">Henüz "Bu eşya benim" talebi oluşturmadın.</p>
+<% } else { %>
+    <% talepler.forEach((t) => { %>
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="small text-muted mb-2">
+                    <% if (t.durum === 'Beklemede') { %>
+                        <span class="badge bg-warning text-dark me-1">Beklemede</span>
+                    <% } else if (t.durum === 'Onaylandı') { %>
+                        <span class="badge bg-success me-1">Onaylandı</span>
+                    <% } else { %>
+                        <span class="badge bg-danger me-1">Reddedildi</span>
+                    <% } %>
+                    <% if (t.durum !== 'Beklemede' && !t.sonucGoruldu) { %>
+                        <span class="badge rounded-pill bg-danger me-1">Yeni</span>
+                    <% } %>
+                    <% if (t.ilan.onaylandi) { %>
+                        <a href="/ilan/<%= t.ilan.slug %>"><%= t.ilan.baslik %></a>
+                    <% } else { %>
+                        <%= t.ilan.baslik %>
+                    <% } %>
+                    · <%= new Date(t.createdAt).toLocaleDateString("tr-TR") %>
+                </div>
+
+                <p class="small mb-2"><strong>Tarifin:</strong> <%= t.tarif %></p>
+
+                <% if (t.durum === 'Onaylandı') { %>
+                    <% if (t.ilan.durum === 'Teslim Edildi') { %>
+                        <div class="small text-success"><i class="bi-check-circle me-1"></i>Eşya sana teslim edildi.</div>
+                    <% } else { %>
+                        <div class="alert alert-success small mb-0">
+                            <i class="bi-check-circle me-1"></i>Talebin onaylandı: eşyanı <strong>öğrenci kartınla</strong> güvenlik ofisinden teslim alabilirsin.
+                        </div>
+                    <% } %>
+                <% } else if (t.durum === 'Reddedildi') { %>
+                    <div class="alert alert-danger small mb-0">
+                        <i class="bi-x-circle me-1"></i><strong>Red nedeni:</strong> <%= t.redNedeni %>
+                    </div>
+                <% } else { %>
+                    <div class="small text-muted"><i class="bi-hourglass-split me-1"></i>Güvenlik ofisi tarifini inceliyor.</div>
+                    <button class="btn btn-outline-danger btn-sm mt-2" type="button" data-bs-toggle="modal" data-bs-target="#geriCekModal<%= t.id %>"><i class="bi-arrow-counterclockwise me-1"></i>Talebimi geri çek</button>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (t.durum === 'Beklemede') { %>
+            <div class="modal fade" id="geriCekModal<%= t.id %>" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Talebi geri çek</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                        </div>
+                        <div class="modal-body">
+                            <strong><%= t.ilan.baslik %></strong> için açtığın talep silinecek. İstersen daha sonra yeni bir talep açabilirsin. Emin misin?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                            <form method="POST" action="/profil/talep/<%= t.id %>/geri-cek">
+                                <%- include('csrf-alani') %>
+                                <input type="hidden" name="donus" value="<%= donus %>" />
+                                <button type="submit" class="btn btn-danger">Evet, geri çek</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    <% }) %>
+<% } %>

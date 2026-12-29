@@ -1,0 +1,9 @@
+<!-- Kapak resmi olmayan duyurularda gösterilen varsayılan görsel (helpers/veri-yardimci.js → duyuruKapak) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#343a40"/>
+  <!-- basit bir hoparlör (duyuru) simgesi -->
+  <polygon points="330,170 370,170 430,130 430,250 370,210 330,210" fill="#adb5bd"/>
+  <path d="M450 160 Q470 190 450 220" stroke="#adb5bd" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M470 145 Q500 190 470 235" stroke="#adb5bd" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <text x="400" y="310" font-family="Arial, sans-serif" font-size="26" fill="#ced4da" text-anchor="middle">Güvenlik Ofisi Duyurusu</text>
+</svg>

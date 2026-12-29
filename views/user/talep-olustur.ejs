@@ -1,0 +1,65 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "Bu eşya benim",
+        altBaslik: "Eşyanı tarif et; güvenlik ofisi tarifini, eşyayı bulan kişinin yazdığı gizli bilgilerle karşılaştıracak."
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top ilan-karti-resim" src="<%= kapakFotografi(ilan) %>" alt="<%= ilan.baslik %>" />
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2"><%= ilan.tur %></span>
+                            <h5 class="fw-bolder"><%= ilan.baslik %></h5>
+                            <div class="small text-muted"><i class="bi-tag me-1"></i><%= ilan.kategori.ad %></div>
+                            <div class="small text-muted"><i class="bi-geo-alt me-1"></i><%= ilan.konum.ad %></div>
+                            <div class="small text-muted"><i class="bi-calendar me-1"></i>Bulunma: <%= tarihFormatla(ilan.tarih) %></div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a class="small" href="/ilan/<%= ilan.slug %>"><i class="bi-arrow-left me-1"></i>İlana dön</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <%- include('../partials/form-hatalari') %>
+
+                            <form method="POST" action="/ilan/<%= ilan.slug %>/talep">
+                                <%- include('../partials/csrf-alani') %>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" for="tarif">Eşyanı tarif et</label>
+                                    <div class="form-text mb-2">
+                                        Eşyanın ilanda görünmeyen özelliklerini yaz: iç kısımdaki yazılar, çizikler,
+                                        içindeki eşyalar, marka/model, kılıf rengi gibi.
+                                    </div>
+                                    <textarea class="form-control" id="tarif" name="tarif" rows="7" minlength="20" maxlength="1000" required
+                                        placeholder="Örn: Kayışın iç tarafında kazınmış A.K. harfleri var, camın sağ üst köşesinde küçük bir çizik..."><%= tarif %></textarea>
+                                    <div class="form-text">20-1000 karakter. Tarifini sadece sen ve güvenlik ofisi görebilir; ilanı açan kişi bile göremez.</div>
+                                </div>
+
+                                <div class="alert alert-light border small">
+                                    <i class="bi-info-circle me-1"></i>
+                                    Talebin onaylanırsa eşyanı <strong>öğrenci kartınla</strong> güvenlik ofisinden teslim alabilirsin.
+                                    Bir ilan için en fazla 2 talebin reddedilebilir; tahminle değil, bildiğin ayrıntılarla yaz.
+                                </div>
+
+                                <button class="btn btn-dark w-100" type="submit"><i class="bi-send me-1"></i>Talebi gönder</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

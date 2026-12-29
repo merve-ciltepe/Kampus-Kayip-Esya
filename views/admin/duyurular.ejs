@@ -1,0 +1,80 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <h1 class="mb-0">Duyurular</h1>
+                        <a class="btn btn-primary" href="/admin/duyuru-ekle"><i class="fas fa-plus me-1"></i>Yeni Duyuru</a>
+                    </div>
+                    <ol class="breadcrumb mb-4 mt-2">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Duyurular</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-bullhorn me-1"></i>
+                            Bütün duyurular
+                        </div>
+                        <div class="card-body">
+                            <table id="veriTablosu">
+                                <thead>
+                                    <tr>
+                                        <th>Kapak</th>
+                                        <th>Başlık</th>
+                                        <th>Adres (slug)</th>
+                                        <th>Tarih</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% duyurular.forEach((duyuru) => { %>
+                                        <tr>
+                                            <td><img class="tablo-kucuk-resim rounded" src="<%= duyuruKapak(duyuru) %>" alt="<%= duyuru.baslik %>" /></td>
+                                            <td><%= duyuru.baslik %></td>
+                                            <td><code>/duyuru/<%= duyuru.slug %></code></td>
+                                            <td><%= tarihFormatla(duyuru.tarih) %></td>
+                                            <td>
+                                                <% if (duyuru.aktif) { %>
+                                                    <span class="badge bg-success">Aktif</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-secondary">Pasif</span>
+                                                <% } %>
+                                            </td>
+                                            <td class="islem-hucresi">
+                                                <% if (duyuru.aktif) { %>
+                                                    <a class="btn btn-outline-secondary btn-sm" href="/duyuru/<%= duyuru.slug %>" title="Sitede görüntüle"><i class="fas fa-eye"></i></a>
+                                                <% } %>
+                                                <form class="d-inline" method="POST" action="/admin/duyurular/<%= duyuru.id %>/aktiflik">
+                                                    <%- include('../partials/csrf-alani') %>
+                                                    <% if (duyuru.aktif) { %>
+                                                        <input type="hidden" name="aktif" value="0" />
+                                                        <button class="btn btn-outline-warning btn-sm" type="submit" title="Pasif yap (sitede gizle)"><i class="fas fa-eye-slash"></i></button>
+                                                    <% } else { %>
+                                                        <input type="hidden" name="aktif" value="1" />
+                                                        <button class="btn btn-success btn-sm" type="submit" title="Aktif yap (sitede yayınla)"><i class="fas fa-check"></i></button>
+                                                    <% } %>
+                                                </form>
+                                                <a class="btn btn-primary btn-sm" href="/admin/duyurular/<%= duyuru.id %>/duzenle" title="Düzenle"><i class="fas fa-edit"></i></a>
+                                                <button class="btn btn-danger btn-sm" type="button" title="Sil" data-bs-toggle="modal" data-bs-target="#silModal" data-sil-adi="<%= duyuru.baslik %>" data-sil-adres="/admin/duyurular/<%= duyuru.id %>/sil"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-sil-modal') %>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<% if (sayfalama.toplamSayfa > 1) { %>
+    <nav class="mt-4" aria-label="Sayfalar">
+        <ul class="pagination justify-content-center flex-wrap">
+            <% if (sayfalama.onceki) { %>
+                <li class="page-item"><a class="page-link" href="<%= sayfalama.onceki %>">&laquo; Önceki</a></li>
+            <% } else { %>
+                <li class="page-item disabled"><span class="page-link">&laquo; Önceki</span></li>
+            <% } %>
+
+            <% sayfalama.sayfalar.forEach((s) => { %>
+                <% if (s.aktif) { %>
+                    <li class="page-item active" aria-current="page"><span class="page-link"><%= s.no %></span></li>
+                <% } else { %>
+                    <li class="page-item"><a class="page-link" href="<%= s.adres %>"><%= s.no %></a></li>
+                <% } %>
+            <% }) %>
+
+            <% if (sayfalama.sonraki) { %>
+                <li class="page-item"><a class="page-link" href="<%= sayfalama.sonraki %>">Sonraki &raquo;</a></li>
+            <% } else { %>
+                <li class="page-item disabled"><span class="page-link">Sonraki &raquo;</span></li>
+            <% } %>
+        </ul>
+    </nav>
+<% } %>

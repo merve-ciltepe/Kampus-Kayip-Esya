@@ -1,0 +1,84 @@
+/*
+ * DOSYA: public/css/admin.css
+ * GÖREVİ: Admin paneli için SB Admin şablonunun ÜZERİNE yazdığımız küçük,
+ *         projeye özel stiller. Şablonun kendi CSS'ine
+ *         (public/vendor/sb-admin/css/styles.css) dokunmuyoruz.
+ * BU DOSYAYI KULLANANLAR: views/partials/admin-head.ejs (şablon CSS'inden sonra yüklenir)
+ * BU DOSYANIN KULLANDIKLARI: yok
+ */
+
+/* Dashboard kartlarındaki büyük sayı */
+.ozet-sayi {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Tablodaki işlem butonları alt satıra kaymasın */
+.islem-hucresi {
+    white-space: nowrap;
+}
+
+/* Gizli detay sütunu: sadece adminin gördüğü bilgi olduğu dikkat çeksin */
+.gizli-detay {
+    color: #842029;
+    font-style: italic;
+    max-width: 280px;
+}
+
+/* Duyuru tablosundaki küçük kapak resmi */
+.tablo-kucuk-resim {
+    width: 80px;
+    height: 45px;
+    object-fit: cover;
+}
+
+/* Galeri yönetimindeki kart resimleri aynı yükseklikte */
+.galeri-admin-resim {
+    height: 160px;
+    object-fit: cover;
+}
+
+/* Boş durum mesajı ("Onay bekleyen ilan yok") */
+.bos-durum {
+    text-align: center;
+    color: #6c757d;
+    padding: 2rem 1rem;
+    border: 2px dashed #dee2e6;
+    border-radius: 0.5rem;
+}
+
+/* (5. aşama) Duyuru düzenleme formundaki mevcut kapak resmi */
+.duyuru-form-resim {
+    width: 200px;
+    height: 100px;
+    object-fit: cover;
+}
+
+/* (5. aşama) Sorular tablosunda uzun soru/cevap metinleri sütunu çok genişletmesin */
+.soru-hucresi {
+    max-width: 320px;
+}
+
+/* (4. aşama) İlan düzenleme formundaki mevcut fotoğrafların küçük resimleri */
+.form-fotograf {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+}
+
+/* (7. aşama) Talep detayındaki tarif ve gizli detay kutuları:
+   pre-wrap → kullanıcının yazdığı satır sonları korunur;
+   max-width: none → .gizli-detay'ın tablo için konan 280px sınırı bu kutuda geçerli olmasın
+   (bu kural .gizli-detay'dan SONRA yazıldığı için onu ezer) */
+.talep-metni {
+    white-space: pre-wrap;
+    max-width: none;
+}
+
+/* (7. aşama) Talep detayındaki ilan fotoğraflarının küçük resimleri */
+.talep-foto {
+    width: 110px;
+    height: 80px;
+    object-fit: cover;
+}

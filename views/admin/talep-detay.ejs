@@ -1,0 +1,164 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Talep #<%= talep.id %></h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="/admin/talepler">Talepler</a></li>
+                        <li class="breadcrumb-item active">#<%= talep.id %></li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <i class="fas fa-user me-1"></i>Talep edenin tarifi
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-1"><strong><%= talep.talepEden.adSoyad %></strong> <span class="text-muted small">(<%= talep.talepEden.email %>)</span></p>
+                                    <p class="small text-muted">Talep tarihi: <%= new Date(talep.createdAt).toLocaleString("tr-TR") %></p>
+                                    <div class="p-3 bg-light border rounded talep-metni"><%= talep.tarif %></div>
+
+                                    <div class="mt-3">
+                                        Durum:
+                                        <% if (talep.durum === 'Beklemede') { %>
+                                            <span class="badge bg-warning text-dark">Beklemede</span>
+                                        <% } else if (talep.durum === 'Onaylandı') { %>
+                                            <span class="badge bg-success">Onaylandı</span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger">Reddedildi</span>
+                                        <% } %>
+                                        <% if (talep.incelemeTarihi) { %>
+                                            <span class="small text-muted ms-2">
+                                                <%= new Date(talep.incelemeTarihi).toLocaleString("tr-TR") %>
+                                                <%= talep.inceleyen ? '· ' + talep.inceleyen.adSoyad : '' %>
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                    <% if (talep.redNedeni) { %>
+                                        <div class="alert alert-danger small mt-2 mb-0"><strong>Red nedeni:</strong> <%= talep.redNedeni %></div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-danger">
+                                <div class="card-header bg-danger text-white">
+                                    <i class="fas fa-lock me-1"></i>İlanın GİZLİ DETAYI (sadece güvenlik ofisi görür)
+                                </div>
+                                <div class="card-body">
+                                    <div class="p-3 bg-light border rounded gizli-detay talep-metni mb-3"><%= talep.ilan.gizliDetay || 'Eşyayı bulan kişi gizli detay yazmamış.' %></div>
+
+                                    <h5 class="mb-1"><a href="/ilan/<%= talep.ilan.slug %>" target="_blank"><%= talep.ilan.baslik %></a></h5>
+                                    <ul class="list-unstyled small text-muted mb-2">
+                                        <li><i class="fas fa-tag me-1"></i><%= talep.ilan.kategori.ad %> · <i class="fas fa-map-marker-alt me-1"></i><%= talep.ilan.konum.ad %> · <i class="fas fa-calendar me-1"></i><%= tarihFormatla(talep.ilan.tarih) %></li>
+                                        <li><i class="fas fa-user me-1"></i>Bulan: <%= talep.ilan.kullanici.adSoyad %> · İlan durumu: <strong><%= talep.ilan.durum %></strong></li>
+                                    </ul>
+                                    <p class="small mb-2"><%= talep.ilan.aciklama %></p>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <% if (talep.ilan.fotograflar.length === 0) { %>
+                                            <img class="talep-foto rounded border" src="<%= kapakFotografi(talep.ilan) %>" alt="Fotoğraf yok" />
+                                        <% } %>
+                                        <% talep.ilan.fotograflar.forEach((foto) => { %>
+                                            <a href="<%= foto.dosyaYolu %>" target="_blank"><img class="talep-foto rounded border" src="<%= foto.dosyaYolu %>" alt="<%= talep.ilan.baslik %>" /></a>
+                                        <% }) %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-gavel me-1"></i>Karar</div>
+                        <div class="card-body">
+                            <% if (talep.durum === 'Beklemede') { %>
+                                <% if (digerBekleyen > 0) { %>
+                                    <div class="alert alert-warning small">
+                                        Bu ilan için başka kişilerin <strong><%= digerBekleyen %></strong> bekleyen talebi daha var.
+                                        Bu talebi onaylarsan onlar otomatik olarak "Eşyanın sahibi doğrulandı." nedeniyle reddedilir.
+                                    </div>
+                                <% } %>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <form method="POST" action="/admin/talepler/<%= talep.id %>/onayla" onsubmit="return confirm('Tarif gizli detayla uyuşuyor mu? Talep onaylanacak.');">
+                                            <%- include('../partials/csrf-alani') %>
+                                            <button class="btn btn-success w-100" type="submit"><i class="fas fa-check me-1"></i>Onayla (tarif uyuşuyor)</button>
+                                        </form>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <form method="POST" action="/admin/talepler/<%= talep.id %>/reddet">
+                                            <%- include('../partials/csrf-alani') %>
+                                            <label class="form-label small" for="redNedeni">Red nedeni (talep eden kişi profilinde görür; gizli detayı ele vermeyecek şekilde yaz)</label>
+                                            <textarea class="form-control mb-2" id="redNedeni" name="redNedeni" rows="2" minlength="10" maxlength="1000" required placeholder="Örn: Tarifiniz eşyanın ayırt edici özellikleriyle uyuşmuyor."><%= (eskiForm && eskiForm.alan === 'redNedeni') ? eskiForm.metin : '' %></textarea>
+                                            <button class="btn btn-danger" type="submit"><i class="fas fa-times me-1"></i>Reddet</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            <% } else if (talep.durum === 'Onaylandı') { %>
+                                <% if (talep.ilan.durum === 'Aktif') { %>
+                                    <p class="mb-2">Talep onaylandı. Kişi eşyayı <strong>öğrenci kartıyla</strong> almaya geldiğinde kimliğini kontrol edip teslim et:</p>
+                                    <form method="POST" action="/admin/talepler/<%= talep.id %>/teslim" onsubmit="return confirm('Eşya sahibine teslim edildi olarak işaretlenecek.');">
+                                        <%- include('../partials/csrf-alani') %>
+                                        <button class="btn btn-dark" type="submit"><i class="fas fa-box me-1"></i>Eşya teslim edildi</button>
+                                    </form>
+                                <% } else { %>
+                                    <p class="mb-0 text-success"><i class="fas fa-check-circle me-1"></i>Eşya sahibine teslim edildi; ilan "Teslim Edildi".</p>
+                                <% } %>
+                            <% } else { %>
+                                <p class="mb-0 text-muted">Bu talep reddedildi; yapılacak işlem yok.</p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-history me-1"></i><%= talep.talepEden.adSoyad %> kişisinin diğer talepleri
+                            <span class="badge bg-danger ms-1">Bu ilanda <%= buIlandaRed %> red</span>
+                            <span class="badge bg-secondary ms-1">Toplam <%= toplamRed %> red</span>
+                        </div>
+                        <div class="card-body">
+                            <% if (oncekiTalepler.length === 0) { %>
+                                <p class="bos-durum mb-0">Bu kişinin başka talebi yok.</p>
+                            <% } else { %>
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>İlan</th>
+                                                <th>Tarih</th>
+                                                <th>Durum</th>
+                                                <th>Red nedeni</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% oncekiTalepler.forEach((t) => { %>
+                                                <tr class="<%= t.ilanId === talep.ilanId ? 'table-warning' : '' %>">
+                                                    <td><a href="/admin/talepler/<%= t.id %>"><%= t.id %></a></td>
+                                                    <td><%= t.ilan.baslik %><%= t.ilanId === talep.ilanId ? ' (bu ilan)' : '' %></td>
+                                                    <td><%= new Date(t.createdAt).toLocaleDateString("tr-TR") %></td>
+                                                    <td><%= t.durum %></td>
+                                                    <td class="soru-hucresi"><%= t.redNedeni || '-' %></td>
+                                                </tr>
+                                            <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

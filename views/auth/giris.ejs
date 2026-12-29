@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <main class="py-5 bg-light auth-alani">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5">
+                    <div class="card shadow-lg border-0 rounded-lg">
+                        <div class="card-header"><h3 class="text-center fw-light my-4">Giriş Yap</h3></div>
+                        <div class="card-body">
+                            <form method="POST" action="/auth/giris">
+                                <%- include('../partials/csrf-alani') %>
+                                <input type="hidden" name="url" value="<%= url %>" />
+                                <div class="form-floating mb-3">
+                                    <input class="form-control" id="email" name="email" type="email" placeholder="ornek@kampus.edu.tr" value="<%= email %>" required />
+                                    <label for="email">E-posta adresi</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input class="form-control" id="sifre" name="sifre" type="password" placeholder="Şifre" required />
+                                    <label for="sifre">Şifre</label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" id="beniHatirla" name="beniHatirla" type="checkbox" value="1" <%= beniHatirla ? 'checked' : '' %> />
+                                    <label class="form-check-label" for="beniHatirla">Beni hatırla</label>
+                                </div>
+                                <div class="d-grid mt-4 mb-0">
+                                    <button class="btn btn-dark" type="submit">Giriş Yap</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer text-center py-3">
+                            <div class="small"><a href="/auth/kayit">Hesabın yok mu? Kayıt ol</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

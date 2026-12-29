@@ -1,0 +1,64 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">İlanı Düzenle</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="/admin/ilanlar">İlanlar</a></li>
+                        <li class="breadcrumb-item active"><%= values.baslik %></li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-edit me-1"></i>
+                            İlan bilgileri
+                            <% if (onaylandi) { %>
+                                <span class="badge bg-success ms-2">Onaylı</span>
+                            <% } else { %>
+                                <span class="badge bg-warning text-dark ms-2">Onay bekliyor</span>
+                            <% } %>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST" action="/admin/ilanlar/<%= ilanId %>/duzenle" enctype="multipart/form-data">
+                                <%- include('../partials/csrf-alani') %>
+                                <%- include('../partials/ilan-form', { kilitIkonu: 'fas fa-lock' }) %>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" for="durum">Durum</label>
+                                        <select class="form-select" id="durum" name="durum">
+                                            <option value="Aktif" <%= values.durum === 'Aktif' ? 'selected' : '' %>>Aktif</option>
+                                            <option value="Teslim Edildi" <%= values.durum === 'Teslim Edildi' ? 'selected' : '' %>>Teslim Edildi</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" for="slug">Slug (ilanın adresi)</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">/ilan/</span>
+                                            <input class="form-control" type="text" id="slug" name="slug" maxlength="200" value="<%= values.slug %>" />
+                                        </div>
+                                        <div class="form-text">Boş bırakırsan başlıktan yeniden üretilir. Türkçe karakterler ve boşluklar otomatik düzeltilir.</div>
+                                    </div>
+                                </div>
+
+                                <%- include('../partials/ilan-fotograf-alani') %>
+
+                                <a class="btn btn-secondary" href="/admin/ilanlar">Vazgeç</a>
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-save me-1"></i>Kaydet</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-script') %>
+    <script src="/static/js/ilan-ekle.js"></script>
+</body>
+</html>

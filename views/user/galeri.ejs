@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "Galeri",
+        altBaslik: "Güvenlik ofisi, teslim noktaları ve kampüsten kareler."
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <% if (resimler.length === 0) { %>
+                <p class="bos-durum">Galeride henüz resim yok.</p>
+            <% } else { %>
+                <div class="mb-5">
+                    <%- include('../partials/galeri-slider', { resimler: sliderResimleri, galeriAdi: 'slider', boyut: 'buyuk' }) %>
+                </div>
+
+                <h2 class="h4 fw-bolder mb-3">Bütün resimler</h2>
+                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4">
+                    <% resimler.forEach((resim) => { %>
+                        <div class="col mb-4">
+                            <a class="glightbox galeri-buton" href="<%= resim.resim %>" data-gallery="izgara" data-baslik="<%= resim.baslik %>" data-description="<%= tarihFormatla(resim.tarih) %>">
+                                <img class="img-fluid rounded galeri-resim" src="<%= resim.resim %>" alt="<%= resim.baslik %>" loading="lazy" />
+                            </a>
+                            <div class="small text-center mt-2"><%= resim.baslik %></div>
+                        </div>
+                    <% }) %>
+                </div>
+                <%- include('../partials/sayfalama') %>
+            <% } %>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

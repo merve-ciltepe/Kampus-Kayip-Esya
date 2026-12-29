@@ -1,0 +1,39 @@
+<div class="col mb-4">
+    <div class="card ilan-kart h-100 border-0 shadow-sm">
+        <div class="valiz-etiketi <%= ilan.tur === 'Kayıp' ? 'kayip' : 'bulundu' %>">
+            <span class="etiket-delik" aria-hidden="true"></span>
+            <span><%= ilan.tur %></span>
+        </div>
+
+        <div class="ilan-gorsel-kapsayici">
+            <% if (ilan.durum === 'Teslim Edildi') { %>
+                <span class="rozet ilan-rozet-sol rozet-teslim">
+                    <i class="bi-award"></i>Teslim Edildi
+                </span>
+                <div class="teslim-muhru" aria-label="Teslim Edildi">TESLİM EDİLDİ</div>
+            <% } else if (ilan.sahibiBulundu) { %>
+                <span class="rozet ilan-rozet-sol rozet-sahibi-bulundu">
+                    <i class="bi-person-check"></i>Sahibi bulundu
+                </span>
+            <% } %>
+
+            <img class="ilan-karti-resim" src="<%= kapakFotografi(ilan) %>" alt="<%= ilan.baslik %>" loading="lazy" />
+            <div class="buyutec-mercek" aria-hidden="true"></div>
+        </div>
+
+        <div class="card-body p-3 d-flex flex-column">
+            <h5 class="ilan-kart-baslik mb-2"><%= ilan.baslik %></h5>
+            <div class="ilan-kart-meta d-flex flex-column gap-1 mt-auto text-sm text-secondary">
+                <div><i class="bi-tag me-1 text-primary"></i><%= ilan.kategori.ad %></div>
+                <div><i class="bi-geo-alt me-1 text-primary"></i><%= ilan.konum.ad %></div>
+                <div><i class="bi-calendar3 me-1 text-primary"></i><%= tarihFormatla(ilan.tarih) %></div>
+            </div>
+        </div>
+
+        <div class="card-footer p-3 pt-0 border-top-0 bg-transparent">
+            <a class="btn btn-outline-primary w-100 btn-sm mb-0 py-2" href="/ilan/<%= ilan.slug %>">
+                <i class="bi-eye me-1"></i>Detayı Gör
+            </a>
+        </div>
+    </div>
+</div>

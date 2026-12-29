@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    DOSYA: public/sitemap-ek.xsd   (tarayıcıdan adresi: /static/sitemap-ek.xsd)
+    GÖREVİ: (9. aşama) sitemap.xml'e eklediğimiz iki ek etiketin ŞEMASI (kuralları):
+                <site:bolum>İlanlar</site:bolum>
+                <site:baslik>Siyah Casio saat</site:baslik>
+            NEDEN GEREKLİ? Resmi sitemap şeması (sitemaps.org/schemas/sitemap/0.9/sitemap.xsd) <url>
+            içinde başka ad alanlarından etiketlere izin veriyor ama "strict" kuralıyla: o etiketlerin
+            de bir şeması OLMALI. Şeması olmayan ek etiket, şema doğrulayıcılarında hata sayılır.
+            Bu dosya etiketlerimizi tanımlar; sitemap.xml'deki xsi:schemaLocation onu gösterir.
+            (Google'ın resim ve haber eklentileri de aynı yöntemle kendi şemalarını yayınlar.)
+            XSD (XML Schema): bir XML dosyasında hangi etiketlerin, hangi türde değerle olabileceğini
+            anlatan kurallar dosyası. Burada: iki etiket, ikisinin de içi düz metin (xs:string).
+    BU DOSYAYI KULLANANLAR: controller/site.js → sitemapXml (xsi:schemaLocation)
+    BU DOSYANIN KULLANDIKLARI: yok
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="urn:kampus-kayip-esya:sitemap"
+    elementFormDefault="qualified">
+    <!-- Adresin site haritasındaki bölümü: Sayfalar, Kategoriler, İlanlar, Duyurular -->
+    <xs:element name="bolum" type="xs:string"/>
+    <!-- Sayfanın veritabanındaki gerçek başlığı -->
+    <xs:element name="baslik" type="xs:string"/>
+</xs:schema>

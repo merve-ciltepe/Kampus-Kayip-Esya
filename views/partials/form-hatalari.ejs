@@ -1,0 +1,9 @@
+<% if (hatalar.length > 0) { %>
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            <% hatalar.forEach((hata) => { %>
+                <li><%= hata %></li>
+            <% }) %>
+        </ul>
+    </div>
+<% } %>

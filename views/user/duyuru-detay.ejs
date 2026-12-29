@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item"><a href="/duyurular">Duyurular</a></li>
+                    <li class="breadcrumb-item active" aria-current="page"><%= duyuru.baslik %></li>
+                </ol>
+            </nav>
+
+            <div class="row gx-4 gx-lg-5">
+                <div class="col-lg-8 mb-5">
+                    <img class="img-fluid rounded mb-4 w-100 duyuru-detay-resim" src="<%= duyuruKapak(duyuru) %>" alt="<%= duyuru.baslik %>" />
+                    <div class="small text-muted mb-2"><i class="bi-calendar me-1"></i><%= tarihFormatla(duyuru.tarih) %></div>
+                    <h1 class="fw-bolder mb-4"><%= duyuru.baslik %></h1>
+                    <div class="duyuru-icerik">
+                        <%- duyuru.icerik %>
+                    </div>
+                    <a class="btn btn-outline-dark mt-4" href="/duyurular"><i class="bi-arrow-left me-1"></i>Tüm duyurular</a>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header fw-bold"><i class="bi-bell me-1"></i>Diğer duyurular</div>
+                        <% if (digerDuyurular.length === 0) { %>
+                            <div class="card-body text-muted small">Başka duyuru yok.</div>
+                        <% } else { %>
+                            <div class="list-group list-group-flush">
+                                <% digerDuyurular.forEach((d) => { %>
+                                    <a class="list-group-item list-group-item-action" href="/duyuru/<%= d.slug %>">
+                                        <div class="fw-semibold"><%= d.baslik %></div>
+                                        <div class="small text-muted"><i class="bi-calendar me-1"></i><%= tarihFormatla(d.tarih) %></div>
+                                    </a>
+                                <% }) %>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

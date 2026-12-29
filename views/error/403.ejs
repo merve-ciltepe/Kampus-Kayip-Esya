@@ -1,0 +1,20 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <main class="py-5 hata-alani">
+        <div class="container text-center">
+            <div class="display-1 fw-bolder text-warning mb-3"><i class="bi-shield-lock"></i> 403</div>
+            <h1 class="fw-bolder"><%= locals.baslik || "Bu sayfaya erişim yetkiniz yok" %></h1>
+            <p class="lead text-muted"><%= locals.aciklama || "Yönetim paneli sadece güvenlik ofisi personeli (admin ve moderatör) hesapları içindir." %></p>
+            <% if (locals.isModerator) { %>
+                <a class="btn btn-outline-dark me-2" href="/admin"><i class="bi-speedometer2 me-1"></i>Yönetim paneline dön</a>
+            <% } %>
+            <a class="btn btn-dark" href="/"><i class="bi-arrow-left me-1"></i>Ana sayfaya dön</a>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

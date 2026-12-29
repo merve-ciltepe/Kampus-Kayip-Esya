@@ -1,0 +1,74 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Galeri</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Galeri</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-upload me-1"></i>Yeni resim yükle</div>
+                        <div class="card-body">
+                            <%- include('../partials/form-hatalari') %>
+                            <form class="row g-3 align-items-end" method="POST" action="/admin/galeri" enctype="multipart/form-data">
+                                <%- include('../partials/csrf-alani') %>
+                                <div class="col-md-5">
+                                    <label class="form-label" for="baslik">Başlık (isteğe bağlı)</label>
+                                    <input class="form-control" type="text" id="baslik" name="baslik" maxlength="150" value="<%= baslik %>" placeholder="Boş bırakırsan: Galeri 1, Galeri 2 ..." />
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label" for="resimler">Resimler</label>
+                                    <input class="form-control" type="file" id="resimler" name="resimler" accept=".jpg,.jpeg,.png,.webp" multiple required />
+                                </div>
+                                <div class="col-md-2 d-grid">
+                                    <button class="btn btn-primary" type="submit"><i class="fas fa-upload me-1"></i>Yükle</button>
+                                </div>
+                                <div class="col-12 form-text mt-1">
+                                    En fazla 10 resim; JPG, PNG ya da WEBP; her biri en fazla 5 MB. Başlık bütün resimlere verilir,
+                                    sonra her resmin başlığını aşağıdan ayrı ayrı düzeltebilirsin.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <% if (resimler.length === 0) { %>
+                        <p class="bos-durum">Galeride henüz resim yok.</p>
+                    <% } %>
+                    <div class="row">
+                        <% resimler.forEach((resim) => { %>
+                            <div class="col-xl-3 col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <img class="card-img-top galeri-admin-resim" src="<%= resim.resim %>" alt="<%= resim.baslik %>" />
+                                    <div class="card-body">
+                                        <form method="POST" action="/admin/galeri/<%= resim.id %>/baslik">
+                                            <%- include('../partials/csrf-alani') %>
+                                            <div class="input-group input-group-sm">
+                                                <input class="form-control" type="text" name="baslik" maxlength="150" value="<%= resim.baslik %>" aria-label="Resmin başlığı" required />
+                                                <button class="btn btn-outline-primary" type="submit" title="Başlığı kaydet"><i class="fas fa-save"></i></button>
+                                            </div>
+                                        </form>
+                                        <div class="small text-muted mt-2"><%= tarihFormatla(resim.tarih) %></div>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#silModal" data-sil-adi="<%= resim.baslik %>" data-sil-adres="/admin/galeri/<%= resim.id %>/sil"><i class="fas fa-trash me-1"></i>Sil</button>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-sil-modal') %>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

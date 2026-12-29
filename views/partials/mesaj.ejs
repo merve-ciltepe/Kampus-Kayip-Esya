@@ -1,0 +1,7 @@
+<% if (locals.message) { %>
+    <div class="alert alert-<%= message.class %> alert-dismissible fade show site-alert d-flex align-items-center gap-2" role="alert">
+        <i class="bi <%= message.class === 'success' ? 'bi-check-circle-fill' : message.class === 'danger' ? 'bi-exclamation-triangle-fill' : 'bi-info-circle-fill' %>"></i>
+        <div><%= message.text %></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+<% } %>

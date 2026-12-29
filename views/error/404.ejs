@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <main class="py-5 hata-alani">
+        <div class="container text-center">
+            <img class="hata-resim mb-4" src="/static/vendor/sb-admin/assets/img/error-404-monochrome.svg" alt="404" />
+            <h1 class="fw-bolder">Sayfa bulunamadı</h1>
+            <p class="lead text-muted">Aradığın sayfa ya da ilan yok, kaldırılmış veya henüz onaylanmamış olabilir.</p>
+            <a class="btn btn-dark" href="/"><i class="bi-arrow-left me-1"></i>Ana sayfaya dön</a>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

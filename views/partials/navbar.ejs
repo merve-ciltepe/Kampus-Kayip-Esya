@@ -1,0 +1,111 @@
+<div class="kaydirma-ilerleme" id="kaydirmaCubugu" aria-hidden="true"></div>
+
+<div class="container position-sticky z-index-sticky top-0 site-navbar-sarmal">
+    <div class="row">
+        <div class="col-12">
+            <nav class="navbar navbar-expand-lg blur blur-rounded top-0 z-index-fixed shadow my-3 py-2 px-3 site-navbar">
+                <div class="container-fluid px-1">
+                    <a class="navbar-brand font-weight-bolder d-flex align-items-center gap-2 ms-sm-2 me-lg-4" href="/">
+                        <span class="icon icon-shape icon-sm bg-gradient-primary shadow text-center border-radius-md d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                            <i class="bi-broadcast text-white" style="font-size: 0.95rem;"></i>
+                        </span>
+                        <span><%= siteAdi %></span>
+                    </a>
+
+                    <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+                        <span class="navbar-toggler-icon mt-2">
+                            <span class="navbar-toggler-bar bar1"></span>
+                            <span class="navbar-toggler-bar bar2"></span>
+                            <span class="navbar-toggler-bar bar3"></span>
+                        </span>
+                    </button>
+
+                    <div class="collapse navbar-collapse pt-3 pb-2 py-lg-0 w-100" id="anaMenu">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                            <li class="nav-item">
+                                <a class="nav-link <%= aktifYol === '/' ? 'active' : '' %>" href="/">Ana Sayfa</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link <%= aktifYol === '/ilanlar' || aktifYol.startsWith('/ilan/') ? 'active' : '' %>" href="/ilanlar">İlanlar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link <%= aktifYol === '/duyurular' || aktifYol.startsWith('/duyuru/') ? 'active' : '' %>" href="/duyurular">Duyurular</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link <%= aktifYol === '/galeri' ? 'active' : '' %>" href="/galeri">Galeri</a>
+                            </li>
+                            <% if (kullanici.girisYapti) { %>
+                                <li class="nav-item">
+                                    <a class="nav-link <%= aktifYol === '/ilan-ekle' ? 'active' : '' %>" href="/ilan-ekle">İlan Ekle</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link <%= aktifYol === '/profil/ilanlarim' ? 'active' : '' %>" href="/profil/ilanlarim">İlanlarım</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link <%= aktifYol === '/profil/taleplerim' ? 'active' : '' %>" href="/profil/taleplerim">Taleplerim</a>
+                                </li>
+                            <% } %>
+                        </ul>
+
+                        <div class="d-flex flex-wrap gap-2 align-items-center mt-2 mt-lg-0">
+                            <button class="btn btn-sm btn-outline-primary mb-0 px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteHaritasiPaneli" aria-controls="siteHaritasiPaneli">
+                                <i class="bi-diagram-3 me-1"></i>Site Haritası
+                            </button>
+
+                            <% if (kullanici.girisYapti) { %>
+                                <% if (isModerator) { %>
+                                    <a class="btn btn-sm btn-outline-dark mb-0 px-3" href="/admin">
+                                        <i class="bi-speedometer2 me-1"></i>Yönetim Paneli
+                                    </a>
+                                <% } %>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm bg-gradient-primary mb-0 px-3 dropdown-toggle" type="button" id="kullaniciMenusu" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi-person-circle me-1"></i>Merhaba, <%= kullanici.ad %>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-radius-lg p-2" aria-labelledby="kullaniciMenusu">
+                                        <li><span class="dropdown-item-text small text-muted"><%= kullanici.rolAdi %></span></li>
+                                        <li><a class="dropdown-item border-radius-md" href="/profil"><i class="bi-person me-2"></i>Profilim</a></li>
+                                        <li>
+                                            <a class="dropdown-item border-radius-md" href="/profil/taleplerim"><i class="bi-hand-index me-2"></i>Taleplerim</a>
+                                        </li>
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li>
+                                            <form method="POST" action="/auth/cikis">
+                                                <%- include('csrf-alani') %>
+                                                <button class="dropdown-item border-radius-md text-danger" type="submit"><i class="bi-box-arrow-right me-2"></i>Çıkış</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            <% } else { %>
+                                <a class="btn btn-sm btn-outline-dark mb-0 px-3" href="/auth/giris">
+                                    <i class="bi-box-arrow-in-right me-1"></i>Giriş Yap
+                                </a>
+                                <a class="btn btn-sm bg-gradient-primary mb-0 px-3" href="/auth/kayit">Kayıt Ol</a>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="siteHaritasiPaneli" aria-labelledby="siteHaritasiBaslik">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="siteHaritasiBaslik"><i class="bi-diagram-3 me-2 text-primary"></i>Site Haritası</h5>
+        <button type="button" class="btn-close text-dark" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p class="small text-muted">Bu liste <a href="/sitemap.xml">sitemap.xml</a> dosyasından okunuyor.</p>
+        <div id="siteHaritasiIcerik">
+            <div class="text-muted small"><span class="spinner-border spinner-border-sm me-2"></span>Yükleniyor...</div>
+        </div>
+    </div>
+</div>
+
+<% if (locals.message) { %>
+    <div class="container mt-3 position-relative" style="z-index: 1035;">
+        <%- include('mesaj') %>
+    </div>
+<% } %>

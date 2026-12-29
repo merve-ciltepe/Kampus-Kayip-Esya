@@ -1,0 +1,69 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <%- include('../partials/header', {
+        baslik: "İlanlar",
+        altBaslik: "Kayıp ve bulunan eşyaları ara, filtrele."
+    }) %>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <form class="row g-2 mb-5" method="GET" action="/ilanlar">
+                <div class="col-12 col-lg-4">
+                    <input class="form-control" type="text" name="q" placeholder="Ara: saat, cüzdan, kart..." value="<%= secilenler.q %>" />
+                </div>
+                <div class="col-6 col-lg-2">
+                    <select class="form-select" name="tur">
+                        <option value="">Tüm türler</option>
+                        <option value="Kayıp" <%= secilenler.tur === 'Kayıp' ? 'selected' : '' %>>Kayıp</option>
+                        <option value="Bulundu" <%= secilenler.tur === 'Bulundu' ? 'selected' : '' %>>Bulundu</option>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <select class="form-select" name="kategori">
+                        <option value="">Tüm kategoriler</option>
+                        <% kategoriler.forEach((kategori) => { %>
+                            <option value="<%= kategori.slug %>" <%= secilenler.kategori === kategori.slug ? 'selected' : '' %>><%= kategori.ad %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <select class="form-select" name="konum">
+                        <option value="">Tüm konumlar</option>
+                        <% konumlar.forEach((konum) => { %>
+                            <option value="<%= konum.slug %>" <%= secilenler.konum === konum.slug ? 'selected' : '' %>><%= konum.ad %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2 d-flex gap-2">
+                    <button class="btn btn-dark flex-fill" type="submit"><i class="bi-search me-1"></i>Ara</button>
+                    <a class="btn btn-outline-secondary" href="/ilanlar" title="Filtreleri temizle"><i class="bi-x"></i></a>
+                </div>
+            </form>
+
+            <p class="text-muted small">
+                <%= toplamIlan %> ilan bulundu.
+                <% if (sayfalama.toplamSayfa > 1) { %>(Sayfa <%= sayfalama.sayfa %> / <%= sayfalama.toplamSayfa %>)<% } %>
+            </p>
+
+            <% if (ilanlar.length === 0) { %>
+                <div class="bos-durum">
+                    <i class="bi-emoji-frown d-block mb-2"></i>
+                    İlan bulunamadı.
+                </div>
+            <% } else { %>
+                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                    <% ilanlar.forEach((ilan) => { %>
+                        <%- include('../partials/ilan-karti', { ilan: ilan }) %>
+                    <% }) %>
+                </div>
+                <%- include('../partials/sayfalama') %>
+            <% } %>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/script') %>
+</body>
+</html>

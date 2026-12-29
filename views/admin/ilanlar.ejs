@@ -1,0 +1,92 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">İlanlar</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item active">İlanlar</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-table me-1"></i>
+                            Bütün ilanlar
+                        </div>
+                        <div class="card-body">
+                            <table id="veriTablosu">
+                                <thead>
+                                    <tr>
+                                        <th>Başlık</th>
+                                        <th>Tür</th>
+                                        <th>Kategori</th>
+                                        <th>Konum</th>
+                                        <th>Tarih</th>
+                                        <th>Durum</th>
+                                        <th>Onay</th>
+                                        <th>Gizli detay</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% ilanlar.forEach((ilan) => { %>
+                                        <tr>
+                                            <td><%= ilan.baslik %></td>
+                                            <td><span class="badge <%= ilan.tur === 'Kayıp' ? 'bg-danger' : 'bg-success' %>"><%= ilan.tur %></span></td>
+                                            <td><%= ilan.kategori.ad %></td>
+                                            <td><%= ilan.konum.ad %></td>
+                                            <td><%= tarihFormatla(ilan.tarih) %></td>
+                                            <td><%= ilan.durum %></td>
+                                            <td>
+                                                <% if (ilan.onaylandi) { %>
+                                                    <span class="badge bg-success">Onaylı</span>
+                                                <% } else { %>
+                                                    <span class="badge bg-warning text-dark">Bekliyor</span>
+                                                <% } %>
+                                            </td>
+                                            <td class="gizli-detay">
+                                                <% if (ilan.gizliDetay) { %>
+                                                    <i class="fas fa-lock me-1"></i><%= ilan.gizliDetay %>
+                                                <% } else { %>
+                                                    <span class="text-muted">-</span>
+                                                <% } %>
+                                            </td>
+                                            <td class="islem-hucresi">
+                                                <a class="btn btn-outline-secondary btn-sm" href="/ilan/<%= ilan.slug %>" title="Sitede görüntüle"><i class="fas fa-eye"></i></a>
+                                                <% if (!ilan.onaylandi) { %>
+                                                    <form class="d-inline" method="POST" action="/admin/ilanlar/<%= ilan.id %>/onayla">
+                                                        <%- include('../partials/csrf-alani') %>
+                                                        <input type="hidden" name="donus" value="/admin/ilanlar" />
+                                                        <button class="btn btn-success btn-sm" type="submit" title="Onayla"><i class="fas fa-check"></i></button>
+                                                    </form>
+                                                <% } else { %>
+                                                    <form class="d-inline" method="POST" action="/admin/ilanlar/<%= ilan.id %>/onay-kaldir">
+                                                        <%- include('../partials/csrf-alani') %>
+                                                        <input type="hidden" name="donus" value="/admin/ilanlar" />
+                                                        <button class="btn btn-outline-warning btn-sm" type="submit" title="Onayı kaldır"><i class="fas fa-ban"></i></button>
+                                                    </form>
+                                                <% } %>
+                                                <a class="btn btn-primary btn-sm" href="/admin/ilanlar/<%= ilan.id %>/duzenle" title="Düzenle"><i class="fas fa-edit"></i></a>
+                                                <% if (isAdmin) { %>
+                                                    <button class="btn btn-danger btn-sm" type="button" title="Sil" data-bs-toggle="modal" data-bs-target="#silModal" data-sil-adi="<%= ilan.baslik %>" data-sil-adres="/admin/ilanlar/<%= ilan.id %>/sil"><i class="fas fa-trash"></i></button>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-sil-modal') %>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>

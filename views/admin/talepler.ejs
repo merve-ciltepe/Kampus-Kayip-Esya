@@ -1,0 +1,78 @@
+<%- include('../partials/admin-head') %>
+<body class="sb-nav-fixed">
+    <%- include('../partials/admin-topnav') %>
+    <div id="layoutSidenav">
+        <%- include('../partials/admin-sidenav') %>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Talepler</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Talepler</li>
+                    </ol>
+                    <%- include('../partials/mesaj') %>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <% filtreler.forEach((f) => { %>
+                            <a class="btn btn-sm <%= f === secilenDurum ? 'btn-dark' : 'btn-outline-dark' %>" href="/admin/talepler?durum=<%= encodeURIComponent(f) %>">
+                                <%= f === 'hepsi' ? 'Hepsi' : f %>
+                                <span class="badge bg-secondary ms-1"><%= sayilar[f] %></span>
+                            </a>
+                        <% }) %>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-hand-paper me-1"></i>
+                            Sahiplik talepleri (<%= secilenDurum === 'hepsi' ? 'hepsi' : secilenDurum %>)
+                        </div>
+                        <div class="card-body">
+                            <% if (talepler.length === 0) { %>
+                                <p class="bos-durum mb-0">Bu durumda talep yok.</p>
+                            <% } else { %>
+                                <table id="veriTablosu">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>İlan</th>
+                                            <th>Talep eden</th>
+                                            <th>Tarih</th>
+                                            <th>Durum</th>
+                                            <th>İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% talepler.forEach((t) => { %>
+                                            <tr>
+                                                <td><%= t.id %></td>
+                                                <td><a href="/ilan/<%= t.ilan.slug %>" target="_blank"><%= t.ilan.baslik %></a></td>
+                                                <td><%= t.talepEden.adSoyad %><div class="small text-muted"><%= t.talepEden.email %></div></td>
+                                                <td><%= new Date(t.createdAt).toLocaleString("tr-TR") %></td>
+                                                <td>
+                                                    <% if (t.durum === 'Beklemede') { %>
+                                                        <span class="badge bg-warning text-dark">Beklemede</span>
+                                                    <% } else if (t.durum === 'Onaylandı') { %>
+                                                        <span class="badge bg-success">Onaylandı</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-danger">Reddedildi</span>
+                                                    <% } %>
+                                                </td>
+                                                <td class="islem-hucresi">
+                                                    <a class="btn btn-primary btn-sm" href="/admin/talepler/<%= t.id %>"><i class="fas fa-search me-1"></i>İncele</a>
+                                                </td>
+                                            </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <%- include('../partials/admin-footer') %>
+        </div>
+    </div>
+    <%- include('../partials/admin-script') %>
+</body>
+</html>
